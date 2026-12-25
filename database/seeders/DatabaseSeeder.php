@@ -15,11 +15,35 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // One demo user per role for Part 2 (Users & Roles)
+        User::factory()->create([
+            'name' => 'Admin User',
+            'email' => 'admin@example.com',
+            'role' => User::ROLE_ADMIN,
+        ]);
 
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'name' => 'PM User',
+            'email' => 'pm@example.com',
+            'role' => User::ROLE_PM,
+        ]);
+
+        User::factory()->create([
+            'name' => 'Product Owner User',
+            'email' => 'po@example.com',
+            'role' => User::ROLE_PRODUCT_OWNER,
+        ]);
+
+        User::factory()->create([
+            'name' => 'Developer User',
+            'email' => 'dev@example.com',
+            'role' => User::ROLE_DEVELOPER,
+        ]);
+
+        User::factory()->create([
+            'name' => 'QA User',
+            'email' => 'qa@example.com',
+            'role' => User::ROLE_QA,
         ]);
     }
 }
