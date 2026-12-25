@@ -10,12 +10,18 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'role'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+
+    public const ROLE_ADMIN = 'admin';
+    public const ROLE_PM = 'project_manager';
+    public const ROLE_PRODUCT_OWNER = 'product_owner';
+    public const ROLE_DEVELOPER = 'developer';
+    public const ROLE_QA = 'qa';
 
     /**
      * Get the attributes that should be cast.
@@ -27,6 +33,37 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'role' => 'string',
         ];
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === self::ROLE_ADMIN;
+    }
+
+    public function isPm(): bool
+    {
+        return $this->role === self::ROLE_PM;
+    }
+
+    public function isProductOwner(): bool
+    {
+        return $this->role === self::ROLE_PRODUCT_OWNER;
+    }
+
+    public function isDeveloper(): bool
+    {
+        return $this->role === self::ROLE_DEVELOPER;
+    }
+
+    public function isQa(): bool
+    {
+        return $this->role === self::ROLE_QA;
+    }
+
+    public function canCreateProjects(): bool
+    {
+        return $this->isAdmin() || $this->isPm();
     }
 }
