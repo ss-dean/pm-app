@@ -42,4 +42,39 @@ class UserFactory extends Factory
             'email_verified_at' => null,
         ]);
     }
+
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'role' => User::ROLE_ADMIN,
+        ]);
+    }
+
+    public function pm(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'role' => User::ROLE_PM,
+        ]);
+    }
+
+    public function po(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'role' => User::ROLE_PRODUCT_OWNER,
+        ]);
+    }
+
+    public function developer(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'role' => User::ROLE_DEVELOPER,
+        ]);
+    }
+
+    public function qa(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'role' => User::ROLE_QA,
+        ]);
+    }
 }
