@@ -1,0 +1,422 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Nexus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg-page': '#F9FAFB',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F3F4F6',
+        'border': '#E5E7EB',
+        'border-strong': '#D1D5DB',
+        'text-primary': '#111827',
+        'text-secondary': '#6B7280',
+        'text-muted': '#9CA3AF',
+        'primary': '#2563EB',
+        'primary-hover': '#1D4ED8',
+        'primary-subtle': '#EFF6FF',
+        'on-primary': '#FFFFFF',
+        'teal': '#0284C7',
+        'teal-subtle': '#E0F2FE',
+        'teal-text': '#0369A1',
+        'success': '#15803D',
+        'success-subtle': '#DCFCE7',
+        'on-success': '#FFFFFF',
+        'warning': '#CA8A04',
+        'warning-subtle': '#FEF9C3',
+        'warning-text': '#854D0E',
+        'danger': '#DC2626',
+        'danger-subtle': '#FEE2E2',
+        'danger-text': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'neutral-text': '#4B5563',
+      },
+      borderRadius: {
+        'chip': '4px',
+        'control': '6px',
+        'card': '8px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'metadata': ['"Inter"', 'sans-serif'],
+        'task': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'section': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'metadata': ['12px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '500' }],
+        'task-key': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-bg-page text-text-primary font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (240px) -->
+    <aside class="w-[240px] shrink-0 min-h-[1024px] bg-surface border-r border-border flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-[56px] px-md flex items-center gap-sm border-b border-border">
+          <div class="w-lg h-lg rounded-control bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-body" aria-hidden="true">deployed_code</span>
+          </div>
+          <span class="font-section text-section text-text-primary" data-design-text-token="section">Nexus</span>
+        </div>
+
+        <nav aria-label="Primary" class="p-sm flex flex-col gap-xs">
+          <a href="#projects" aria-current="page" class="h-[40px] px-md rounded-control bg-primary-subtle text-primary flex items-center gap-sm font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">folder</span>
+            <span data-design-text-token="body-medium">Projects</span>
+          </a>
+          <a href="#board" class="h-[40px] px-md rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center gap-sm font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">view_kanban</span>
+            <span data-design-text-token="body-medium">Board</span>
+          </a>
+          <a href="#backlog" class="h-[40px] px-md rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center gap-sm font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">format_list_bulleted</span>
+            <span data-design-text-token="body-medium">Backlog</span>
+          </a>
+          <a href="#sprints" class="h-[40px] px-md rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center gap-sm font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">sprint</span>
+            <span data-design-text-token="body-medium">Sprints</span>
+          </a>
+          <a href="#bugs" class="h-[40px] px-md rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center gap-sm font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">bug_report</span>
+            <span data-design-text-token="body-medium">Bugs</span>
+          </a>
+          <a href="#extension" class="h-[40px] px-md rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center gap-sm font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">extension</span>
+            <span data-design-text-token="body-medium">Extension</span>
+          </a>
+          <a href="#notifications" class="h-[40px] px-md rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center justify-between font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-section" aria-hidden="true">notifications</span>
+              <span data-design-text-token="body-medium">Notifications</span>
+            </span>
+            <span class="px-xs rounded-pill bg-danger text-on-danger font-metadata text-metadata tabular-nums" data-design-text-token="metadata">3</span>
+          </a>
+          <a href="#members" class="h-[40px] px-md rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center gap-sm font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">group</span>
+            <span data-design-text-token="body-medium">Members</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom-left Role Pill + Avatar Menu -->
+      <div class="p-md border-t border-border flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <span class="w-xl h-xl rounded-pill bg-primary-subtle text-primary font-metadata text-metadata flex items-center justify-center shrink-0" data-design-text-token="metadata">AK</span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-body text-body-medium text-text-primary truncate" data-design-text-token="body-medium">Amira Khalid</span>
+              <span class="w-fit px-sm py-0.5 rounded-pill bg-primary-subtle text-primary font-metadata text-metadata uppercase" data-design-text-token="metadata">PM</span>
+            </div>
+          </div>
+          <button type="button" aria-label="Account menu" class="w-lg h-lg rounded-control text-text-secondary hover:bg-surface-subtle flex items-center justify-center">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">more_vert</span>
+          </button>
+        </div>
+        <div class="flex items-center gap-md pt-xs border-t border-border">
+          <a href="#profile" class="font-metadata text-metadata uppercase text-text-secondary hover:text-text-primary" data-design-text-token="metadata">Profile</a>
+          <a href="#logout" class="font-metadata text-metadata uppercase text-danger-text hover:underline" data-design-text-token="metadata">Logout</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar (56px) -->
+      <header class="h-[56px] bg-surface border-b border-border px-lg flex items-center justify-between gap-md shrink-0">
+        <div class="flex items-center gap-sm min-w-0">
+          <span class="font-task text-task-key text-text-secondary" data-design-text-token="task-key">FINCOR</span>
+          <span class="font-section text-section text-text-primary truncate" data-design-text-token="section">Treasury Settlement Portal</span>
+          <span class="px-sm py-xs rounded-pill bg-primary-subtle text-primary font-metadata text-metadata uppercase" data-design-text-token="metadata">Formal</span>
+          <span class="px-sm py-xs rounded-pill bg-success-subtle text-success font-metadata text-metadata uppercase" data-design-text-token="metadata">Active</span>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <button type="button" aria-label="Notifications (3 unread)" class="relative w-xl h-xl rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">notifications</span>
+            <span class="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-pill bg-danger text-on-danger font-metadata text-metadata flex items-center justify-center tabular-nums" data-design-text-token="metadata">3</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">add</span>
+            <span class="font-body text-body-medium" data-design-text-token="body-medium">Create project</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="p-lg flex flex-col gap-md">
+        <!-- Page Header & Role-Gated New Project -->
+        <div class="flex flex-wrap items-start justify-between gap-md">
+          <div>
+            <h1 class="font-title text-page-title text-text-primary" data-design-text-token="page-title">Projects</h1>
+          </div>
+
+          <div class="flex items-start gap-md">
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-section" aria-hidden="true">add</span>
+              <span class="font-body text-body-medium" data-design-text-token="body-medium">New project</span>
+            </button>
+
+            <div class="flex flex-col items-end gap-xs">
+              <button type="button" disabled aria-describedby="pm-only-tip" style="background-color: #93C5FD; color: #FFFFFF;" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded-control cursor-not-allowed">
+                <span class="material-symbols-outlined text-section" aria-hidden="true">add</span>
+                <span class="font-body text-body-medium" data-design-text-token="body-medium">New project</span>
+              </button>
+              <div id="pm-only-tip" role="tooltip" class="px-sm py-xs rounded-control bg-text-primary text-on-primary font-body text-metadata shadow-[0_4px_12px_rgba(17,24,39,0.08)]" data-design-text-token="metadata">
+                Admin or PM only
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toolbar: Search, Filter Chips, Sort Dropdown -->
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-sm">
+            <div class="relative w-64">
+              <span class="material-symbols-outlined text-section text-text-secondary absolute left-sm top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input type="search" placeholder="Search projects..." aria-label="Search projects" class="w-full pl-xl pr-md py-sm rounded-control border border-border bg-surface font-body text-body text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+            </div>
+
+            <button type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-chip bg-surface border border-border hover:border-border-strong font-body text-body text-text-primary">
+              <span class="material-symbols-outlined text-body text-text-secondary" aria-hidden="true">filter_list</span>
+              <span data-design-text-token="body">Profile: All</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-chip bg-surface border border-border hover:border-border-strong font-body text-body text-text-primary">
+              <span data-design-text-token="body">Status: Active</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-chip bg-surface border border-border hover:border-border-strong font-body text-body text-text-primary">
+              <span data-design-text-token="body">Criticality: All</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-sm">
+            <label for="project-sort" class="font-metadata text-metadata uppercase text-text-secondary" data-design-text-token="metadata">Sort</label>
+            <select id="project-sort" class="px-md py-sm rounded-control border border-border bg-surface font-body text-body text-text-primary focus:outline-none focus:ring-2 focus:ring-primary">
+              <option selected>Recently updated</option>
+              <option>Key</option>
+              <option>Due</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Helper line above table -->
+        <p class="font-body text-metadata text-text-secondary" style="font-size: 12px;" data-design-text-token="metadata">
+          Developers and QA see only projects they belong to.
+        </p>
+
+        <!-- Projects Table (48px rows) -->
+        <!-- COMPONENT: table-standard -->
+        <section data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full bg-surface border border-border rounded-card shadow-[0_1px_2px_rgba(17,24,39,0.06)] overflow-x-auto">
+          <table class="w-full border-collapse text-left">
+            <thead class="bg-surface-subtle border-b border-border">
+              <tr class="h-[48px]">
+                <th scope="col" class="px-md font-metadata text-metadata uppercase text-neutral-text"><span data-design-text-token="metadata">Key</span></th>
+                <th scope="col" class="px-md font-metadata text-metadata uppercase text-neutral-text"><span data-design-text-token="metadata">Name</span></th>
+                <th scope="col" class="px-md font-metadata text-metadata uppercase text-neutral-text"><span data-design-text-token="metadata">Profile</span></th>
+                <th scope="col" class="px-md font-metadata text-metadata uppercase text-neutral-text"><span data-design-text-token="metadata">Status</span></th>
+                <th scope="col" class="px-md font-metadata text-metadata uppercase text-neutral-text"><span data-design-text-token="metadata">Team</span></th>
+                <th scope="col" class="px-md font-metadata text-metadata uppercase text-neutral-text"><span data-design-text-token="metadata">Duration</span></th>
+                <th scope="col" class="px-md font-metadata text-metadata uppercase text-neutral-text"><span data-design-text-token="metadata">Criticality</span></th>
+                <th scope="col" class="px-sm font-metadata text-metadata uppercase text-neutral-text text-center"><span data-design-text-token="metadata">Ext.</span></th>
+                <th scope="col" class="px-sm font-metadata text-metadata uppercase text-neutral-text text-center"><span data-design-text-token="metadata">Contract</span></th>
+                <th scope="col" class="px-md font-metadata text-metadata uppercase text-neutral-text"><span data-design-text-token="metadata">Owner</span></th>
+                <th scope="col" class="px-md font-metadata text-metadata uppercase text-neutral-text text-right"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <tr class="group h-[48px] border border-transparent hover:border-border-strong hover:bg-bg-page transition-colors duration-state-change">
+                <td class="px-md"><span class="font-task text-task-key text-text-secondary" data-design-text-token="task-key">TMP</span></td>
+                <td class="px-md"><span class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">Treasury Settlement Portal</span></td>
+                <td class="px-md"><span class="px-sm py-xs rounded-pill bg-primary-subtle text-primary border border-border font-metadata text-metadata" data-design-text-token="metadata">Formal</span></td>
+                <td class="px-md"><span class="px-sm py-xs rounded-pill bg-success-subtle text-success font-metadata text-metadata" data-design-text-token="metadata">Active</span></td>
+                <td class="px-md font-body text-body text-text-primary tabular-nums" data-design-text-token="body">12</td>
+                <td class="px-md font-body text-body text-text-primary tabular-nums" data-design-text-token="body">16w</td>
+                <td class="px-md"><span class="px-sm py-xs rounded-chip bg-danger-subtle text-danger-text font-metadata text-metadata" data-design-text-token="metadata">high</span></td>
+                <td class="px-sm text-center"><span class="material-symbols-outlined text-section text-teal-text" title="External customer" aria-label="External customer">business</span></td>
+                <td class="px-sm text-center"><span class="material-symbols-outlined text-section text-primary" title="Signed contract" aria-label="Signed contract">description</span></td>
+                <td class="px-md"><span class="w-lg h-lg rounded-pill bg-primary-subtle text-primary font-metadata text-metadata inline-flex items-center justify-center" data-design-text-token="metadata">AK</span></td>
+                <td class="px-md text-right">
+                  <button type="button" aria-label="Project actions" class="opacity-0 group-hover:opacity-100 focus:opacity-100 w-lg h-lg rounded-control text-text-secondary hover:bg-surface-subtle inline-flex items-center justify-center transition-opacity duration-state-change">
+                    <span class="material-symbols-outlined text-section" aria-hidden="true">more_horiz</span>
+                  </button>
+                </td>
+              </tr>
+              <tr class="group h-[48px] border border-transparent hover:border-border-strong hover:bg-bg-page transition-colors duration-state-change">
+                <td class="px-md"><span class="font-task text-task-key text-text-secondary" data-design-text-token="task-key">OPSINV</span></td>
+                <td class="px-md"><span class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">Warehouse Inventory Sync</span></td>
+                <td class="px-md"><span class="px-sm py-xs rounded-pill bg-surface-subtle text-neutral-text border border-border font-metadata text-metadata" data-design-text-token="metadata">Standard</span></td>
+                <td class="px-md"><span class="px-sm py-xs rounded-pill bg-success-subtle text-success font-metadata text-metadata" data-design-text-token="metadata">Active</span></td>
+                <td class="px-md font-body text-body text-text-primary tabular-nums" data-design-text-token="body">6</td>
+                <td class="px-md font-body text-body text-text-primary tabular-nums" data-design-text-token="body">8w</td>
+                <td class="px-md"><span class="px-sm py-xs rounded-chip bg-warning-subtle text-warning-text font-metadata text-metadata" data-design-text-token="metadata">medium</span></td>
+                <td class="px-sm text-center"><span class="font-body text-body text-text-secondary" aria-label="No external customer">—</span></td>
+                <td class="px-sm text-center"><span class="font-body text-body text-text-secondary" aria-label="No contract">—</span></td>
+                <td class="px-md"><span class="w-lg h-lg rounded-pill bg-surface-subtle text-neutral-text font-metadata text-metadata inline-flex items-center justify-center" data-design-text-token="metadata">DL</span></td>
+                <td class="px-md text-right">
+                  <button type="button" aria-label="Project actions" class="opacity-0 group-hover:opacity-100 focus:opacity-100 w-lg h-lg rounded-control text-text-secondary hover:bg-surface-subtle inline-flex items-center justify-center transition-opacity duration-state-change">
+                    <span class="material-symbols-outlined text-section" aria-hidden="true">more_horiz</span>
+                  </button>
+                </td>
+              </tr>
+              <tr class="group h-[48px] border border-transparent hover:border-border-strong hover:bg-bg-page transition-colors duration-state-change">
+                <td class="px-md"><span class="font-task text-task-key text-text-secondary" data-design-text-token="task-key">INTDOC</span></td>
+                <td class="px-md"><span class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">Internal Runbook Refresh</span></td>
+                <td class="px-md"><span class="px-sm py-xs rounded-pill bg-teal-subtle text-teal-text border border-border font-metadata text-metadata" data-design-text-token="metadata">Lite</span></td>
+                <td class="px-md"><span class="px-sm py-xs rounded-pill bg-surface-subtle text-neutral-text font-metadata text-metadata" data-design-text-token="metadata">Draft</span></td>
+                <td class="px-md font-body text-body text-text-primary tabular-nums" data-design-text-token="body">3</td>
+                <td class="px-md font-body text-body text-text-primary tabular-nums" data-design-text-token="body">3w</td>
+                <td class="px-md"><span class="px-sm py-xs rounded-chip bg-surface-subtle text-neutral-text font-metadata text-metadata" data-design-text-token="metadata">low</span></td>
+                <td class="px-sm text-center"><span class="font-body text-body text-text-secondary" aria-label="No external customer">—</span></td>
+                <td class="px-sm text-center"><span class="font-body text-body text-text-secondary" aria-label="No contract">—</span></td>
+                <td class="px-md"><span class="w-lg h-lg rounded-pill bg-surface-subtle text-neutral-text font-metadata text-metadata inline-flex items-center justify-center" data-design-text-token="metadata">SH</span></td>
+                <td class="px-md text-right">
+                  <button type="button" aria-label="Project actions" class="opacity-0 group-hover:opacity-100 focus:opacity-100 w-lg h-lg rounded-control text-text-secondary hover:bg-surface-subtle inline-flex items-center justify-center transition-opacity duration-state-change">
+                    <span class="material-symbols-outlined text-section" aria-hidden="true">more_horiz</span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Empty State Specimen -->
+        <section class="bg-surface border border-dashed border-border-strong rounded-card p-lg flex flex-col items-center justify-center text-center gap-sm">
+          <span class="material-symbols-outlined text-section text-text-secondary" aria-hidden="true">folder_off</span>
+          <p class="font-body text-body text-text-secondary" data-design-text-token="body">No projects yet</p>
+          <button type="button" class="px-md py-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover font-body text-body-medium">
+            <span data-design-text-token="body-medium">Create project</span>
+          </button>
+        </section>
+
+        <!-- Create Project + Profile Suggestion Panel -->
+        <section class="bg-surface border border-border rounded-card p-lg shadow-[0_1px_2px_rgba(17,24,39,0.06)] grid grid-cols-1 lg:grid-cols-3 gap-lg">
+          <div class="lg:col-span-2 flex flex-col gap-md">
+            <div class="flex items-center justify-between border-b border-border pb-sm">
+              <h2 class="font-section text-section text-text-primary" data-design-text-token="section">New Project Configuration</h2>
+              <span class="px-sm py-xs rounded-pill bg-surface-subtle text-neutral-text font-metadata text-metadata uppercase" data-design-text-token="metadata">Draft</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+              <div class="flex flex-col gap-xs">
+                <label class="font-metadata text-metadata uppercase text-text-secondary" data-design-text-token="metadata">Project Key</label>
+                <input type="text" value="PAY-GW" class="px-md py-sm rounded-control border border-border-strong font-task text-task-key text-text-primary focus:ring-2 focus:ring-primary focus:border-primary">
+              </div>
+              <div class="md:col-span-2 flex flex-col gap-xs">
+                <label class="font-metadata text-metadata uppercase text-text-secondary" data-design-text-token="metadata">Project Name</label>
+                <input type="text" value="SEPA Instant Gateway v2" class="px-md py-sm rounded-control border border-border-strong font-body text-body text-text-primary focus:ring-2 focus:ring-primary focus:border-primary">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label class="font-metadata text-metadata uppercase text-text-secondary" data-design-text-token="metadata">Objective</label>
+              <input type="text" value="Deliver PSD2-compliant instant clearing for tier-1 banking partners." class="px-md py-sm rounded-control border border-border-strong font-body text-body text-text-primary focus:ring-2 focus:ring-primary focus:border-primary">
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+              <div class="flex flex-col gap-xs">
+                <label class="font-metadata text-metadata uppercase text-text-secondary" data-design-text-token="metadata">Team Size</label>
+                <input type="number" value="10" class="px-md py-sm rounded-control border border-border-strong font-body text-body text-text-primary tabular-nums">
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label class="font-metadata text-metadata uppercase text-text-secondary" data-design-text-token="metadata">Duration (Weeks)</label>
+                <input type="number" value="14" class="px-md py-sm rounded-control border border-border-strong font-body text-body text-text-primary tabular-nums">
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label class="font-metadata text-metadata uppercase text-text-secondary" data-design-text-token="metadata">Criticality</label>
+                <select class="px-md py-sm rounded-control border border-border-strong font-body text-body text-text-primary">
+                  <option selected>High</option>
+                  <option>Medium</option>
+                  <option>Low</option>
+                </select>
+              </div>
+              <div class="flex flex-col justify-end gap-xs">
+                <label class="inline-flex items-center gap-sm cursor-pointer h-10">
+                  <input type="checkbox" checked class="rounded-chip border-border-strong text-primary focus:ring-primary">
+                  <span class="font-body text-body text-text-primary" data-design-text-token="body">External customer</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-sm border-t border-border">
+              <label class="inline-flex items-center gap-sm cursor-pointer">
+                <input type="checkbox" checked class="rounded-chip border-border-strong text-primary focus:ring-primary">
+                <span class="font-body text-body text-text-primary" data-design-text-token="body">Signed delivery contract</span>
+              </label>
+              <div class="flex items-center gap-sm">
+                <button type="button" class="px-md py-sm rounded-control bg-surface border border-border-strong text-text-primary font-body text-body-medium">
+                  <span data-design-text-token="body-medium">Save as Draft</span>
+                </button>
+                <button type="button" class="px-md py-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover font-body text-body-medium">
+                  <span data-design-text-token="body-medium">Activate project</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Suggestion Card (only allowed gradient: #EFF6FF -> #E0F2FE at 6% opacity) -->
+          <aside class="border border-border rounded-card p-md flex flex-col justify-between gap-md" style="background: linear-gradient(135deg, rgba(239, 246, 255, 0.06) 0%, rgba(224, 242, 254, 0.06) 100%), #FFFFFF;">
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-metadata text-metadata uppercase text-primary" data-design-text-token="metadata">Profile Suggestion</span>
+                <span class="px-sm py-xs rounded-pill bg-primary-subtle text-primary font-metadata text-metadata uppercase" data-design-text-token="metadata">Formal</span>
+              </div>
+              <h3 class="font-section text-section text-text-primary" data-design-text-token="section">Recommended: Formal</h3>
+              <p class="font-body text-body text-text-secondary" data-design-text-token="body">
+                External customer, signed contract, and High criticality trigger full sprint governance, strict WIP limits, and audit-ready move history.
+              </p>
+            </div>
+
+            <div class="bg-surface-subtle rounded-control p-sm flex flex-col gap-xs">
+              <span class="font-metadata text-metadata uppercase text-neutral-text" data-design-text-token="metadata">Lite Profile Note</span>
+              <p class="font-body text-body text-neutral-text" data-design-text-token="body">Selecting Lite hides the Sprints tab and its routes entirely.</p>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
