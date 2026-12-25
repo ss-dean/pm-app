@@ -2,25 +2,17 @@
 
 namespace App\Policies;
 
-use App\Models\User;
 use App\Models\Project;
+use App\Models\User;
 
 class ProjectPolicy
 {
-    /**
-     * Determine whether the user can create projects.
-     */
-    public function create(User $user): bool
-    {
-        return $user->canCreateProjects();
-    }
-
     /**
      * Determine whether the user can view any project.
      */
     public function viewAny(User $user): bool
     {
-        return $user->isAdmin() || $user->isPm();
+        return true;
     }
 
     /**
@@ -32,7 +24,15 @@ class ProjectPolicy
             return true;
         }
 
-        return $project->users()->where('users.id', $user->id)->exists();
+        return $project->users()->whereKey($user->id)->exists();
+    }
+
+    /**
+     * Determine whether the user can create projects.
+     */
+    public function create(User $user): bool
+    {
+        return $user->canCreateProjects();
     }
 
     /**
@@ -40,7 +40,15 @@ class ProjectPolicy
      */
     public function update(User $user, Project $project): bool
     {
-        return ($user->isAdmin() || $user->isPm()) && $project->user_id === $user->id;
+        return $user->isAdmin() || $user->isPm();
+    }
+
+    /**
+     * Determine whether the user can activate the project.
+     */
+    public function activate(User $user, Project $project): bool
+    {
+        return $user->isAdmin() || $user->isPm();
     }
 
     /**
@@ -48,6 +56,6 @@ class ProjectPolicy
      */
     public function delete(User $user, Project $project): bool
     {
-        return $user->isAdmin() || ($user->isPm() && $project->user_id === $user->id);
+        return $user->isAdmin();
     }
 }
