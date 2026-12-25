@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Project (Lite) — Nexus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg-page': '#F9FAFB',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F3F4F6',
+        'border': '#E5E7EB',
+        'border-strong': '#D1D5DB',
+        'text-primary': '#111827',
+        'text-secondary': '#6B7280',
+        'text-muted': '#9CA3AF',
+        'primary': '#2563EB',
+        'primary-hover': '#1D4ED8',
+        'primary-subtle': '#EFF6FF',
+        'on-primary': '#FFFFFF',
+        'teal': '#0284C7',
+        'teal-subtle': '#E0F2FE',
+        'teal-text': '#0369A1',
+        'success': '#15803D',
+        'success-subtle': '#DCFCE7',
+        'on-success': '#FFFFFF',
+        'warning': '#CA8A04',
+        'warning-subtle': '#FEF9C3',
+        'warning-text': '#854D0E',
+        'danger': '#DC2626',
+        'danger-subtle': '#FEE2E2',
+        'danger-text': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'neutral-text': '#4B5563',
+      },
+      borderRadius: {
+        'chip': '4px',
+        'control': '6px',
+        'card': '8px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'metadata': ['"Inter"', 'sans-serif'],
+        'task': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'section': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'metadata': ['12px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '500' }],
+        'task-key': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-bg-page text-text-primary font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (240px) -->
+    <aside class="w-[240px] shrink-0 min-h-[1024px] bg-surface border-r border-border flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-[56px] px-md flex items-center gap-sm border-b border-border">
+          <div class="w-lg h-lg rounded-control bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-body" aria-hidden="true">deployed_code</span>
+          </div>
+          <span class="font-section text-section text-text-primary" data-design-text-token="section">Nexus</span>
+        </div>
+
+        <nav aria-label="Primary" class="p-sm flex flex-col gap-xs">
+          <a href="#projects" aria-current="page" class="h-[40px] px-md rounded-control bg-primary-subtle text-primary flex items-center gap-sm font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">folder</span>
+            <span data-design-text-token="body-medium">Projects</span>
+          </a>
+          <a href="#board" class="h-[40px] px-md rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center gap-sm font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">view_kanban</span>
+            <span data-design-text-token="body-medium">Board</span>
+          </a>
+          <a href="#backlog" class="h-[40px] px-md rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center gap-sm font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">format_list_bulleted</span>
+            <span data-design-text-token="body-medium">Backlog</span>
+          </a>
+          <a href="#bugs" class="h-[40px] px-md rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center gap-sm font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">bug_report</span>
+            <span data-design-text-token="body-medium">Bugs</span>
+          </a>
+          <a href="#extension" class="h-[40px] px-md rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center gap-sm font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">extension</span>
+            <span data-design-text-token="body-medium">Extension</span>
+          </a>
+          <a href="#notifications" class="h-[40px] px-md rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center justify-between font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-section" aria-hidden="true">notifications</span>
+              <span data-design-text-token="body-medium">Notifications</span>
+            </span>
+            <span class="px-xs rounded-pill bg-danger text-on-danger font-metadata text-metadata tabular-nums" data-design-text-token="metadata">3</span>
+          </a>
+          <a href="#members" class="h-[40px] px-md rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center gap-sm font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">group</span>
+            <span data-design-text-token="body-medium">Members</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom-left Role Pill + Avatar Menu -->
+      <div class="p-md border-t border-border flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <span class="w-xl h-xl rounded-pill bg-primary-subtle text-primary font-metadata text-metadata flex items-center justify-center shrink-0" data-design-text-token="metadata">AK</span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-body text-body-medium text-text-primary truncate" data-design-text-token="body-medium">Amira Khalid</span>
+              <span class="w-fit px-sm py-0.5 rounded-pill bg-primary-subtle text-primary font-metadata text-metadata uppercase" data-design-text-token="metadata">PM</span>
+            </div>
+          </div>
+          <button type="button" aria-label="Account menu" class="w-lg h-lg rounded-control text-text-secondary hover:bg-surface-subtle flex items-center justify-center">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">more_vert</span>
+          </button>
+        </div>
+        <div class="flex items-center gap-md pt-xs border-t border-border">
+          <a href="#profile" class="font-metadata text-metadata uppercase text-text-secondary hover:text-text-primary" data-design-text-token="metadata">Profile</a>
+          <a href="#logout" class="font-metadata text-metadata uppercase text-danger-text hover:underline" data-design-text-token="metadata">Logout</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar (56px) -->
+      <header class="h-[56px] bg-surface border-b border-border px-lg flex items-center justify-between gap-md shrink-0">
+        <div class="flex items-center gap-sm min-w-0">
+          <span class="font-task text-task-key text-text-secondary" data-design-text-token="task-key">RUN</span>
+          <span class="font-section text-section text-text-primary truncate" data-design-text-token="section">New Project</span>
+          <span class="px-sm py-xs rounded-pill bg-teal-subtle text-teal-text border border-border font-metadata text-metadata" data-design-text-token="metadata">Lite</span>
+          <span class="px-sm py-xs rounded-pill bg-surface-subtle text-neutral-text font-metadata text-metadata" data-design-text-token="metadata">Draft</span>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <button type="button" aria-label="Notifications (3 unread)" class="relative w-xl h-xl rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">notifications</span>
+            <span class="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-pill bg-danger text-on-danger font-metadata text-metadata flex items-center justify-center tabular-nums" data-design-text-token="metadata">3</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Form Workspace -->
+      <main class="flex-1 p-xl flex flex-col justify-between gap-lg">
+        <div class="flex flex-col gap-lg">
+          <div>
+            <h1 class="font-title text-page-title text-text-primary" data-design-text-token="page-title">Create project</h1>
+            <p class="font-body text-body text-text-secondary" data-design-text-token="body">Define project scope and governance inputs to compute the recommended delivery profile.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg items-start">
+            <!-- Left Column: Project Form -->
+            <section class="lg:col-span-2 bg-surface border border-border rounded-card p-lg shadow-[0_1px_2px_rgba(17,24,39,0.06)] flex flex-col gap-md">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+                <div class="flex flex-col gap-xs">
+                  <label for="key-lite" class="font-metadata text-metadata uppercase text-text-secondary" data-design-text-token="metadata">Key (3–6 uppercase)</label>
+                  <input id="key-lite" type="text" value="RUN" maxlength="6" class="px-md py-sm rounded-control border border-border-strong font-task text-task-key text-text-primary uppercase focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                </div>
+                <div class="md:col-span-2 flex flex-col gap-xs">
+                  <label for="name-lite" class="font-metadata text-metadata uppercase text-text-secondary" data-design-text-token="metadata">Name</label>
+                  <input id="name-lite" type="text" value="Internal Runbook Refresh" class="px-md py-sm rounded-control border border-border-strong font-body text-body text-text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <label for="objective-lite" class="font-metadata text-metadata uppercase text-text-secondary" data-design-text-token="metadata">Objective</label>
+                <textarea id="objective-lite" rows="4" class="px-md py-sm rounded-control border border-border-strong font-body text-body text-text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">Consolidate incident response runbooks and on-call escalation guides for internal platform engineers.</textarea>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                <div class="flex flex-col gap-xs">
+                  <label for="team-lite" class="font-metadata text-metadata uppercase text-text-secondary" data-design-text-token="metadata">Team size</label>
+                  <input id="team-lite" type="number" value="3" min="1" class="px-md py-sm rounded-control border border-border-strong font-body text-body text-text-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label for="duration-lite" class="font-metadata text-metadata uppercase text-text-secondary" data-design-text-token="metadata">Duration weeks</label>
+                  <input id="duration-lite" type="number" value="6" min="1" class="px-md py-sm rounded-control border border-border-strong font-body text-body text-text-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-md pt-xs">
+                <fieldset class="flex flex-col gap-xs">
+                  <legend class="font-metadata text-metadata uppercase text-text-secondary mb-xs" data-design-text-token="metadata">External customer</legend>
+                  <div class="flex items-center gap-sm">
+                    <label class="inline-flex items-center gap-xs px-md py-sm rounded-control border border-border bg-surface text-text-primary cursor-pointer">
+                      <input type="radio" name="ext-lite" class="text-primary focus:ring-primary">
+                      <span class="font-body text-body" data-design-text-token="body">Yes</span>
+                    </label>
+                    <label class="inline-flex items-center gap-xs px-md py-sm rounded-control border border-primary bg-primary-subtle text-primary cursor-pointer">
+                      <input type="radio" name="ext-lite" checked class="text-primary focus:ring-primary">
+                      <span class="font-body text-body-medium" data-design-text-token="body-medium">No</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="flex flex-col gap-xs">
+                  <legend class="font-metadata text-metadata uppercase text-text-secondary mb-xs" data-design-text-token="metadata">Contract</legend>
+                  <div class="flex items-center gap-sm">
+                    <label class="inline-flex items-center gap-xs px-md py-sm rounded-control border border-border bg-surface text-text-primary cursor-pointer">
+                      <input type="radio" name="contract-lite" class="text-primary focus:ring-primary">
+                      <span class="font-body text-body" data-design-text-token="body">Yes</span>
+                    </label>
+                    <label class="inline-flex items-center gap-xs px-md py-sm rounded-control border border-primary bg-primary-subtle text-primary cursor-pointer">
+                      <input type="radio" name="contract-lite" checked class="text-primary focus:ring-primary">
+                      <span class="font-body text-body-medium" data-design-text-token="body-medium">No</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="flex flex-col gap-xs">
+                  <label for="crit-lite" class="font-metadata text-metadata uppercase text-text-secondary" data-design-text-token="metadata">Criticality</label>
+                  <select id="crit-lite" class="px-md py-sm rounded-control border border-border-strong bg-surface font-body text-body text-text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                    <option value="low" selected>low</option>
+                    <option value="medium">medium</option>
+                    <option value="high">high</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <!-- Right Column (Sticky): Suggested profile card (firing Lite + showing PM override) -->
+            <aside class="sticky top-lg border border-border rounded-card p-lg shadow-[0_1px_2px_rgba(17,24,39,0.06)] flex flex-col gap-md" style="background: linear-gradient(135deg, rgba(239, 246, 255, 0.06) 0%, rgba(224, 242, 254, 0.06) 100%), #FFFFFF;">
+              <span class="font-metadata text-metadata uppercase text-text-secondary" data-design-text-token="metadata">Suggested profile</span>
+
+              <div class="flex items-center gap-sm">
+                <span class="px-md py-sm rounded-pill bg-teal-subtle text-teal-text border border-border font-section text-section" data-design-text-token="section">Lite</span>
+              </div>
+
+              <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">
+                Team 3, duration 6 weeks → Lite
+              </p>
+
+              <div class="flex flex-col gap-sm pt-sm border-t border-border">
+                <button type="button" class="w-full px-md py-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                  <span data-design-text-token="body-medium">Accept suggestion</span>
+                </button>
+
+                <div class="flex flex-col gap-xs">
+                  <label for="override-lite" class="font-metadata text-metadata uppercase text-text-secondary" data-design-text-token="metadata">Change profile</label>
+                  <select id="override-lite" class="w-full px-md py-sm rounded-control border border-border-strong bg-surface font-body text-body text-text-primary focus:outline-none focus:ring-2 focus:ring-primary">
+                    <option>Formal</option>
+                    <option>Lite</option>
+                    <option selected>Standard</option>
+                  </select>
+                </div>
+
+                <p class="font-body text-metadata text-text-secondary" data-design-text-token="metadata">
+                  Overridden — suggestion was Lite
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="pt-md border-t border-border flex items-center justify-end gap-sm">
+          <button type="button" class="px-md py-sm rounded-control bg-surface border border-border-strong text-text-primary hover:bg-surface-subtle font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="body-medium">Save draft</span>
+          </button>
+          <button type="button" class="px-md py-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="body-medium">Create project</span>
+          </button>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

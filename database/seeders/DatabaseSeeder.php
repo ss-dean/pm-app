@@ -45,5 +45,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'qa@example.com',
             'role' => User::ROLE_QA,
         ]);
+
+        $this->call(ProjectSeeder::class);
     }
 }

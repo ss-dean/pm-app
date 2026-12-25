@@ -8,3 +8,11 @@
 - **Prompt Summary:** Reviewed Stitch screenshots (Auth, Projects, Backlog, Board, Sprints, Bugs, Notifications, Extension reference screens), v2.1 design tokens, and audit docs; checked mismatches and requested handoff files.
 - **Agent Output:** Flagged G1/G3/G4 scope bloat, token drift, static-mockup button/empty-state defects, and seed/role inconsistencies; drafted Mermaid ERD and Week 1 files (`AGENTS.md`, `docs/DESIGN.md`, `docs/erd.md`, `docs/ui-audit-notes.md`).
 - **Fixes / Rejections:** Rejected G1/G3/G4 implementation scope and outdated `laravel_pm_design_system.md` tokens; enforced `docs/DESIGN.md` v2.1 and backend-policy precedence.
+
+## Entry 2 — TMP-03 Projects CRUD, Profile Suggestion, Lite Sprints Guard & Views
+- **Date:** 2026-12-26
+- **Tool:** `agy`
+- **Goal:** TMP-03 — Implement §B Projects CRUD, profile suggestion engine, Draft/Active workflow, Lite Sprints guard, Blade views from Stitch artboards, demo project seeder, and unit/feature tests.
+- **Prompt Summary:** Planned and implemented the `projects` + `project_user` migration, `Profile`/`ProjectStatus`/`Criticality` enums, `Project` model + `User` relations + factories, `ProjectProfileSuggester` and `LiteProjectGuard` services, `ProjectPolicy` updates, Form Requests, `ProjectController`, `SprintController` Week 3 stub, routes, Tailwind `DESIGN.md` v2.1 tokens, Breeze-integrated Blade views (with Alpine live suggestion and single role-gated buttons), `ProjectSeeder`, and unit/feature test suites.
+- **Kept / Rejected:** Kept exact `User::ROLE_*` values, `docs/DESIGN.md` v2.1 tokens (`warning: #CA8A04`), single button per role-gated action, and literal `Sprints hidden for Lite profile` copy; rejected duplicate enabled+disabled button pairs, stacked empty-state/specimen cards, `destroy` route exposure, and silent lowercase `key` uppercasing in `StoreProjectRequest` (so `regex:/^[A-Z]{3,6}$/` rejects lowercase keys). Verification commands (`migrate:fresh --seed`, `artisan test`, `pint`) remain pending local `vendor/` and `.env` setup.
+- **Commit SHA:** `<PENDING_COMMIT_SHA>`
