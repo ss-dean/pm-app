@@ -33,12 +33,12 @@
         debounceTimer: null,
         badgeClassesFor(profile) {
             if (profile === 'formal') {
-                return 'bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]';
+                return 'bg-primary-subtle text-primary border border-border';
             }
             if (profile === 'lite') {
-                return 'bg-[#E0F2FE] text-[#0369A1] border border-[#BAE6FD]';
+                return 'bg-teal-subtle text-teal-text border border-border';
             }
-            return 'bg-[#F3F4F6] text-[#4B5563] border border-[#E5E7EB]';
+            return 'bg-surface-subtle text-neutral-text border border-border';
         },
         get isOverridden() {
             return this.selectedProfile !== this.suggestedProfile;
@@ -102,13 +102,13 @@
             }
         }
     }"
-    class="space-y-6"
+    class="flex flex-col gap-lg"
 >
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-        <section class="lg:col-span-2 bg-surface border border-border rounded-lg p-6 shadow-[0_1px_2px_rgba(17,24,39,0.06)] space-y-5">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="flex flex-col gap-1">
-                    <label for="key" class="text-xs font-medium uppercase tracking-[0.04em] text-text-secondary">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg items-start">
+        <section class="lg:col-span-2 bg-surface border border-border rounded-card p-lg shadow-[0_1px_2px_rgba(17,24,39,0.06)] flex flex-col gap-md">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+                <div class="flex flex-col gap-xs">
+                    <label for="key" class="font-metadata text-metadata uppercase text-text-secondary">
                         Key (3–6 uppercase)
                     </label>
                     @if ($isEdit)
@@ -118,9 +118,9 @@
                             value="{{ $project->key }}"
                             disabled
                             readonly
-                            class="px-3 py-2 rounded-md border border-border bg-surface-subtle font-mono text-xs font-medium text-text-secondary uppercase cursor-not-allowed"
+                            class="h-[40px] px-md py-sm rounded-control border border-border bg-surface-subtle font-task text-task-key text-text-secondary uppercase cursor-not-allowed"
                         />
-                        <p class="text-xs text-text-secondary">Key cannot be changed after creation.</p>
+                        <p class="font-metadata text-metadata font-normal tracking-normal text-text-secondary">Key cannot be changed after creation.</p>
                     @else
                         <input
                             id="key"
@@ -130,14 +130,14 @@
                             maxlength="6"
                             required
                             placeholder="TMP"
-                            class="px-3 py-2 rounded-md border border-border-strong bg-surface font-mono text-xs font-medium text-text-primary uppercase placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary"
+                            class="h-[40px] px-md py-sm rounded-control border border-border-strong bg-surface font-task text-task-key text-text-primary uppercase placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary"
                         />
                         <x-input-error :messages="$errors->get('key')" class="mt-1" />
                     @endif
                 </div>
 
-                <div class="md:col-span-2 flex flex-col gap-1">
-                    <label for="name" class="text-xs font-medium uppercase tracking-[0.04em] text-text-secondary">
+                <div class="md:col-span-2 flex flex-col gap-xs">
+                    <label for="name" class="font-metadata text-metadata uppercase text-text-secondary">
                         Name
                     </label>
                     <input
@@ -148,14 +148,14 @@
                         maxlength="255"
                         required
                         placeholder="Treasury Modernization"
-                        class="px-3 py-2 rounded-md border border-border-strong bg-surface text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary"
+                        class="h-[40px] px-md py-sm rounded-control border border-border-strong bg-surface font-body text-body text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary"
                     />
                     <x-input-error :messages="$errors->get('name')" class="mt-1" />
                 </div>
             </div>
 
-            <div class="flex flex-col gap-1">
-                <label for="objective" class="text-xs font-medium uppercase tracking-[0.04em] text-text-secondary">
+            <div class="flex flex-col gap-xs">
+                <label for="objective" class="font-metadata text-metadata uppercase text-text-secondary">
                     Objective
                 </label>
                 <textarea
@@ -163,14 +163,14 @@
                     name="objective"
                     rows="4"
                     placeholder="Describe the project goal, scope, and delivery constraints."
-                    class="px-3 py-2 rounded-md border border-border-strong bg-surface text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary"
+                    class="px-md py-sm rounded-control border border-border-strong bg-surface font-body text-body text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary"
                 >{{ $initialObjective }}</textarea>
                 <x-input-error :messages="$errors->get('objective')" class="mt-1" />
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="flex flex-col gap-1">
-                    <label for="team_size" class="text-xs font-medium uppercase tracking-[0.04em] text-text-secondary">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                <div class="flex flex-col gap-xs">
+                    <label for="team_size" class="font-metadata text-metadata uppercase text-text-secondary">
                         Team size
                     </label>
                     <input
@@ -183,13 +183,13 @@
                         x-model="teamSize"
                         @input="scheduleSuggest()"
                         @change="scheduleSuggest()"
-                        class="px-3 py-2 rounded-md border border-border-strong bg-surface text-sm text-text-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary"
+                        class="h-[40px] px-md py-sm rounded-control border border-border-strong bg-surface font-body text-body text-text-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary"
                     />
                     <x-input-error :messages="$errors->get('team_size')" class="mt-1" />
                 </div>
 
-                <div class="flex flex-col gap-1">
-                    <label for="duration_weeks" class="text-xs font-medium uppercase tracking-[0.04em] text-text-secondary">
+                <div class="flex flex-col gap-xs">
+                    <label for="duration_weeks" class="font-metadata text-metadata uppercase text-text-secondary">
                         Duration weeks
                     </label>
                     <input
@@ -202,21 +202,21 @@
                         x-model="durationWeeks"
                         @input="scheduleSuggest()"
                         @change="scheduleSuggest()"
-                        class="px-3 py-2 rounded-md border border-border-strong bg-surface text-sm text-text-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary"
+                        class="h-[40px] px-md py-sm rounded-control border border-border-strong bg-surface font-body text-body text-text-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary"
                     />
                     <x-input-error :messages="$errors->get('duration_weeks')" class="mt-1" />
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
-                <fieldset class="flex flex-col gap-1.5">
-                    <legend class="text-xs font-medium uppercase tracking-[0.04em] text-text-secondary">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-md pt-xs">
+                <fieldset class="flex flex-col gap-xs">
+                    <legend class="mb-xs font-metadata text-metadata uppercase text-text-secondary">
                         External customer
                     </legend>
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-sm">
                         <label
                             :class="externalCustomer === '1' ? 'border-primary bg-primary-subtle text-primary font-medium' : 'border-border bg-surface text-text-primary'"
-                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border text-sm cursor-pointer transition-colors duration-150"
+                            class="inline-flex items-center gap-xs px-md py-sm rounded-control border font-body text-body cursor-pointer transition-colors duration-state-change ease-state-change"
                         >
                             <input
                                 type="radio"
@@ -230,7 +230,7 @@
                         </label>
                         <label
                             :class="externalCustomer === '0' ? 'border-primary bg-primary-subtle text-primary font-medium' : 'border-border bg-surface text-text-primary'"
-                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border text-sm cursor-pointer transition-colors duration-150"
+                            class="inline-flex items-center gap-xs px-md py-sm rounded-control border font-body text-body cursor-pointer transition-colors duration-state-change ease-state-change"
                         >
                             <input
                                 type="radio"
@@ -246,14 +246,14 @@
                     <x-input-error :messages="$errors->get('external_customer')" class="mt-1" />
                 </fieldset>
 
-                <fieldset class="flex flex-col gap-1.5">
-                    <legend class="text-xs font-medium uppercase tracking-[0.04em] text-text-secondary">
+                <fieldset class="flex flex-col gap-xs">
+                    <legend class="mb-xs font-metadata text-metadata uppercase text-text-secondary">
                         Contract
                     </legend>
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-sm">
                         <label
                             :class="hasSignedContract === '1' ? 'border-primary bg-primary-subtle text-primary font-medium' : 'border-border bg-surface text-text-primary'"
-                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border text-sm cursor-pointer transition-colors duration-150"
+                            class="inline-flex items-center gap-xs px-md py-sm rounded-control border font-body text-body cursor-pointer transition-colors duration-state-change ease-state-change"
                         >
                             <input
                                 type="radio"
@@ -267,7 +267,7 @@
                         </label>
                         <label
                             :class="hasSignedContract === '0' ? 'border-primary bg-primary-subtle text-primary font-medium' : 'border-border bg-surface text-text-primary'"
-                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border text-sm cursor-pointer transition-colors duration-150"
+                            class="inline-flex items-center gap-xs px-md py-sm rounded-control border font-body text-body cursor-pointer transition-colors duration-state-change ease-state-change"
                         >
                             <input
                                 type="radio"
@@ -283,8 +283,8 @@
                     <x-input-error :messages="$errors->get('has_signed_contract')" class="mt-1" />
                 </fieldset>
 
-                <div class="flex flex-col gap-1">
-                    <label for="criticality" class="text-xs font-medium uppercase tracking-[0.04em] text-text-secondary">
+                <div class="flex flex-col gap-xs">
+                    <label for="criticality" class="font-metadata text-metadata uppercase text-text-secondary">
                         Criticality
                     </label>
                     <select
@@ -292,7 +292,7 @@
                         name="criticality"
                         x-model="criticality"
                         @change="scheduleSuggest()"
-                        class="px-3 py-2 rounded-md border border-border-strong bg-surface text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary"
+                        class="h-[40px] px-md py-sm rounded-control border border-border-strong bg-surface font-body text-body text-text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary"
                     >
                         @foreach (\App\Enums\Criticality::cases() as $level)
                             <option value="{{ $level->value }}" @selected($initialCriticality === $level->value)>
@@ -306,39 +306,39 @@
         </section>
 
         <aside
-            class="lg:sticky lg:top-6 border border-border rounded-lg p-6 shadow-[0_1px_2px_rgba(17,24,39,0.06)] space-y-4"
+            class="lg:sticky lg:top-lg border border-border rounded-card p-lg shadow-[0_1px_2px_rgba(17,24,39,0.06)] flex flex-col gap-md"
             style="background: linear-gradient(135deg, rgba(239, 246, 255, 0.06) 0%, rgba(224, 242, 254, 0.06) 100%), #FFFFFF;"
         >
             <div class="flex items-center justify-between">
-                <span class="text-xs font-medium uppercase tracking-[0.04em] text-text-secondary">
+                <span class="font-metadata text-metadata uppercase text-text-secondary">
                     Suggested profile
                 </span>
-                <span x-show="loading" x-cloak class="text-xs text-text-muted">Updating…</span>
+                <span x-show="loading" x-cloak class="font-metadata text-metadata font-normal tracking-normal text-text-muted">Updating…</span>
             </div>
 
             <div>
                 <span
-                    class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold"
+                    class="inline-flex items-center px-md py-sm rounded-pill font-section text-section"
                     :class="badgeClassesFor(suggestedProfile)"
                     x-text="suggestedLabel"
                 >{{ $initialSuggestedLabel }}</span>
             </div>
 
-            <p class="text-sm font-medium text-text-primary" x-text="reason">{{ $initialReason }}</p>
+            <p class="font-body text-body-medium text-text-primary" x-text="reason">{{ $initialReason }}</p>
 
-            <p x-show="suggestError" x-cloak class="text-xs text-danger-text" x-text="suggestError"></p>
+            <p x-show="suggestError" x-cloak class="font-metadata text-metadata font-normal tracking-normal text-danger-text" x-text="suggestError"></p>
 
-            <div class="pt-4 border-t border-border space-y-3">
+            <div class="flex flex-col gap-sm pt-sm border-t border-border">
                 <button
                     type="button"
                     @click="acceptSuggestion()"
-                    class="w-full inline-flex items-center justify-center px-4 py-2 rounded-md border border-border-strong bg-surface text-sm font-medium text-text-primary hover:bg-surface-subtle focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150"
+                    class="w-full h-[40px] inline-flex items-center justify-center px-md py-sm rounded-control border border-border-strong bg-surface font-body text-body-medium text-text-primary hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
                 >
                     Accept suggestion
                 </button>
 
-                <div class="flex flex-col gap-1">
-                    <label for="profile" class="text-xs font-medium uppercase tracking-[0.04em] text-text-secondary">
+                <div class="flex flex-col gap-xs">
+                    <label for="profile" class="font-metadata text-metadata uppercase text-text-secondary">
                         Change profile
                     </label>
                     <select
@@ -346,7 +346,7 @@
                         name="profile"
                         x-model="selectedProfile"
                         @change="onProfileChanged()"
-                        class="w-full px-3 py-2 rounded-md border border-border-strong bg-surface text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary"
+                        class="w-full h-[40px] px-md py-sm rounded-control border border-border-strong bg-surface font-body text-body text-text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary"
                     >
                         @foreach (\App\Enums\Profile::cases() as $profileCase)
                             <option value="{{ $profileCase->value }}" @selected($initialSelected === $profileCase->value)>
@@ -360,7 +360,7 @@
                 <p
                     x-show="isOverridden"
                     x-cloak
-                    class="text-xs font-medium text-warning-text bg-warning-subtle px-2.5 py-1.5 rounded-md"
+                    class="font-metadata text-metadata text-warning-text bg-warning-subtle px-sm py-xs rounded-control"
                 >
                     Overridden — suggestion was <span x-text="suggestedLabel">{{ $initialSuggestedLabel }}</span>
                 </p>
@@ -368,7 +368,7 @@
                 <p
                     x-show="selectedProfile === 'lite'"
                     x-cloak
-                    class="text-xs text-text-secondary bg-surface-subtle px-2.5 py-1.5 rounded-md"
+                    class="font-metadata text-metadata font-normal tracking-normal text-text-secondary bg-surface-subtle px-sm py-xs rounded-control"
                 >
                     Sprints hidden for Lite profile.
                 </p>
@@ -376,16 +376,16 @@
         </aside>
     </div>
 
-    <div class="pt-4 border-t border-border flex items-center justify-end gap-3">
+    <div class="pt-md border-t border-border flex items-center justify-end gap-sm">
         <a
             href="{{ $isEdit ? route('projects.show', $project) : route('projects.index') }}"
-            class="inline-flex items-center justify-center px-4 py-2 rounded-md border border-border-strong bg-surface text-sm font-medium text-text-primary hover:bg-surface-subtle focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150"
+            class="h-[40px] inline-flex items-center justify-center px-md py-sm rounded-control border border-border-strong bg-surface font-body text-body-medium text-text-primary hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
         >
             Cancel
         </a>
         <button
             type="submit"
-            class="inline-flex items-center justify-center px-4 py-2 rounded-md bg-primary hover:bg-primary-hover text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-primary-hover focus:ring-offset-2 transition-colors duration-150"
+            class="h-[40px] inline-flex items-center justify-center px-md py-sm rounded-control bg-primary hover:bg-primary-hover font-body text-body-medium text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
         >
             {{ $isEdit ? 'Save changes' : 'Create project' }}
         </button>

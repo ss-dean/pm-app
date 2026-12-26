@@ -1,41 +1,41 @@
 <x-app-layout>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        <div class="flex items-center gap-2 text-sm text-text-secondary">
+    <div class="max-w-[1040px] mx-auto p-lg flex flex-col gap-lg">
+        <div class="flex items-center gap-sm font-body text-body text-text-secondary">
             <a href="{{ route('projects.index') }}" class="hover:text-text-primary">Projects</a>
             <span>/</span>
-            <span class="font-mono text-xs">{{ $project->key }}</span>
-            <span class="text-text-primary font-medium truncate">{{ $project->name }}</span>
+            <span class="font-task text-task-key">{{ $project->key }}</span>
+            <span class="font-body text-body-medium text-text-primary truncate">{{ $project->name }}</span>
         </div>
 
         @if (session('status'))
-            <div class="rounded-md bg-success-subtle px-4 py-3 text-sm font-medium text-success border border-border">
+            <div class="rounded-control bg-success-subtle px-md py-sm font-body text-body-medium text-success border border-border">
                 {{ session('status') }}
             </div>
         @endif
 
-        <section class="bg-surface border border-border rounded-lg p-6 shadow-[0_1px_2px_rgba(17,24,39,0.06)] space-y-5">
-            <div class="flex flex-wrap items-start justify-between gap-4">
-                <div class="space-y-1.5 min-w-0">
-                    <div class="flex flex-wrap items-center gap-2.5">
-                        <h1 class="text-2xl font-semibold tracking-tight text-text-primary">
-                            <span class="font-mono">{{ $project->key }}</span> · {{ $project->name }}
+        <section class="bg-surface border border-border rounded-card p-lg shadow-[0_1px_2px_rgba(17,24,39,0.06)] flex flex-col gap-md">
+            <div class="flex flex-wrap items-start justify-between gap-md">
+                <div class="flex flex-col gap-xs min-w-0">
+                    <div class="flex flex-wrap items-center gap-sm">
+                        <h1 class="font-title text-page-title text-text-primary">
+                            <span class="font-task text-task-key">{{ $project->key }}</span> · {{ $project->name }}
                         </h1>
                         <x-profile-pill :profile="$project->profile" />
                         <x-status-pill :status="$project->status" />
                     </div>
 
                     @if ($project->isDraft())
-                        <p class="text-sm text-text-secondary">
+                        <p class="font-body text-body text-text-secondary">
                             Project is a draft — board and sprints are disabled
                         </p>
                     @endif
                 </div>
 
-                <div class="flex items-center gap-2.5 shrink-0">
+                <div class="flex items-center gap-sm shrink-0">
                     @can('update', $project)
                         <a
                             href="{{ route('projects.edit', $project) }}"
-                            class="inline-flex items-center justify-center px-3.5 py-2 rounded-md border border-border-strong bg-surface hover:bg-surface-subtle text-sm font-medium text-text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150"
+                            class="h-[36px] inline-flex items-center justify-center px-md rounded-control border border-border-strong bg-surface hover:bg-surface-subtle font-body text-body-medium text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
                         >
                             Edit
                         </a>
@@ -47,7 +47,7 @@
                                 @csrf
                                 <button
                                     type="submit"
-                                    class="inline-flex items-center justify-center px-4 py-2 rounded-md bg-primary hover:bg-primary-hover text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-primary-hover focus:ring-offset-2 transition-colors duration-150"
+                                    class="h-[36px] inline-flex items-center justify-center px-md rounded-control bg-primary hover:bg-primary-hover font-body text-body-medium text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
                                 >
                                     Make Active
                                 </button>
@@ -59,14 +59,14 @@
                                     disabled
                                     aria-disabled="true"
                                     aria-describedby="activate-tooltip"
-                                    class="inline-flex items-center justify-center px-4 py-2 rounded-md bg-[#93C5FD] text-white text-sm font-medium cursor-not-allowed"
+                                    class="h-[36px] inline-flex items-center justify-center px-md rounded-control bg-[#93C5FD] text-on-primary font-body text-body-medium cursor-not-allowed"
                                 >
                                     Make Active
                                 </button>
                                 <span
                                     id="activate-tooltip"
                                     role="tooltip"
-                                    class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-150 absolute top-full right-0 mt-1.5 px-2.5 py-1 rounded-md bg-text-primary text-white text-xs whitespace-nowrap shadow-[0_4px_12px_rgba(17,24,39,0.08)] z-10"
+                                    class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-state-change ease-state-change absolute top-full right-0 mt-xs px-sm py-xs rounded-control bg-text-primary text-on-primary font-metadata text-metadata whitespace-nowrap shadow-[0_4px_12px_rgba(17,24,39,0.08)] z-10"
                                 >
                                     Admin or PM only
                                 </span>
@@ -76,71 +76,71 @@
                 </div>
             </div>
 
-            <div class="pt-4 border-t border-border grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div class="pt-md border-t border-border grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-md">
                 <div class="space-y-1">
-                    <span class="block text-xs font-medium uppercase tracking-[0.04em] text-text-secondary">Team size</span>
-                    <span class="text-sm font-medium text-text-primary tabular-nums">{{ $project->team_size }} members</span>
+                    <span class="block font-metadata text-metadata uppercase text-text-secondary">Team size</span>
+                    <span class="font-body text-body-medium text-text-primary tabular-nums">{{ $project->team_size }} members</span>
                 </div>
                 <div class="space-y-1">
-                    <span class="block text-xs font-medium uppercase tracking-[0.04em] text-text-secondary">Duration</span>
-                    <span class="text-sm font-medium text-text-primary tabular-nums">{{ $project->duration_weeks }} weeks</span>
+                    <span class="block font-metadata text-metadata uppercase text-text-secondary">Duration</span>
+                    <span class="font-body text-body-medium text-text-primary tabular-nums">{{ $project->duration_weeks }} weeks</span>
                 </div>
                 <div class="space-y-1">
-                    <span class="block text-xs font-medium uppercase tracking-[0.04em] text-text-secondary">Criticality</span>
-                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium {{ $project->criticality->badgeClasses() }}">
+                    <span class="block font-metadata text-metadata uppercase text-text-secondary">Criticality</span>
+                    <span class="inline-flex items-center px-sm py-0.5 rounded-chip font-metadata text-metadata {{ $project->criticality->badgeClasses() }}">
                         {{ $project->criticality->label() }}
                     </span>
                 </div>
                 <div class="space-y-1">
-                    <span class="block text-xs font-medium uppercase tracking-[0.04em] text-text-secondary">External customer</span>
-                    <span class="text-sm font-medium text-text-primary">{{ $project->external_customer ? 'Yes' : 'No' }}</span>
+                    <span class="block font-metadata text-metadata uppercase text-text-secondary">External customer</span>
+                    <span class="font-body text-body-medium text-text-primary">{{ $project->external_customer ? 'Yes' : 'No' }}</span>
                 </div>
                 <div class="space-y-1">
-                    <span class="block text-xs font-medium uppercase tracking-[0.04em] text-text-secondary">Contract</span>
-                    <span class="text-sm font-medium text-text-primary">{{ $project->has_signed_contract ? 'Yes' : 'No' }}</span>
+                    <span class="block font-metadata text-metadata uppercase text-text-secondary">Contract</span>
+                    <span class="font-body text-body-medium text-text-primary">{{ $project->has_signed_contract ? 'Yes' : 'No' }}</span>
                 </div>
                 <div class="space-y-1">
-                    <span class="block text-xs font-medium uppercase tracking-[0.04em] text-text-secondary">Created</span>
-                    <span class="text-sm font-medium text-text-primary tabular-nums">{{ $project->created_at->format('M j, Y') }}</span>
+                    <span class="block font-metadata text-metadata uppercase text-text-secondary">Created</span>
+                    <span class="font-body text-body-medium text-text-primary tabular-nums">{{ $project->created_at->format('M j, Y') }}</span>
                 </div>
             </div>
 
             @include('projects.partials.tab-bar', ['project' => $project, 'activeTab' => 'overview'])
         </section>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <section class="lg:col-span-2 bg-surface border border-border rounded-lg p-6 shadow-[0_1px_2px_rgba(17,24,39,0.06)] space-y-5">
-                <div class="space-y-2">
-                    <h2 class="text-base font-semibold text-text-primary">Objective</h2>
-                    <p class="text-sm text-text-secondary leading-relaxed">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+            <section class="lg:col-span-2 bg-surface border border-border rounded-card p-lg shadow-[0_1px_2px_rgba(17,24,39,0.06)] flex flex-col gap-md">
+                <div class="flex flex-col gap-xs">
+                    <h2 class="font-section text-section text-text-primary">Objective</h2>
+                    <p class="font-body text-body text-text-secondary leading-relaxed">
                         {{ $project->objective ?: 'No objective recorded.' }}
                     </p>
                 </div>
 
-                <div class="pt-4 border-t border-border space-y-3">
-                    <div class="p-4 rounded-md bg-bg-page border border-border space-y-1.5">
-                        <span class="block text-xs font-medium uppercase tracking-[0.04em] text-text-secondary">Profile suggestion rule</span>
-                        <div class="flex flex-wrap items-center gap-2">
+                <div class="pt-md border-t border-border flex flex-col gap-sm">
+                    <div class="p-md rounded-control bg-bg-page border border-border flex flex-col gap-xs">
+                        <span class="block font-metadata text-metadata uppercase text-text-secondary">Profile suggestion rule</span>
+                        <div class="flex flex-wrap items-center gap-sm">
                             <x-profile-pill :profile="$project->suggested_profile" />
-                            <span class="text-sm font-medium text-text-primary">{{ $profileSuggestionReason }}</span>
+                            <span class="font-body text-body-medium text-text-primary">{{ $profileSuggestionReason }}</span>
                         </div>
                     </div>
 
                     @if ($project->profile_overridden)
-                        <div class="p-3 rounded-md bg-warning-subtle text-warning-text text-xs font-medium">
+                        <div class="p-sm rounded-control bg-warning-subtle text-warning-text font-metadata text-metadata">
                             Overridden — suggestion was {{ $project->suggested_profile->label() }}. Active profile is {{ $project->profile->label() }}.
                         </div>
                     @endif
                 </div>
             </section>
 
-            <aside class="bg-surface border border-border rounded-lg p-6 shadow-[0_1px_2px_rgba(17,24,39,0.06)] space-y-4">
-                <h2 class="text-base font-semibold text-text-primary">Assigned Members</h2>
+            <aside class="bg-surface border border-border rounded-card p-lg shadow-[0_1px_2px_rgba(17,24,39,0.06)] flex flex-col gap-md">
+                <h2 class="font-section text-section text-text-primary">Assigned Members</h2>
 
                 @if ($project->users->isEmpty())
-                    <p class="text-sm text-text-secondary">No members assigned yet.</p>
+                    <p class="font-body text-body text-text-secondary">No members assigned yet.</p>
                 @else
-                    <ul class="space-y-3">
+                    <ul class="flex flex-col gap-sm">
                         @foreach ($project->users as $member)
                             @php
                                 $initials = collect(explode(' ', trim($member->name)))
@@ -149,14 +149,14 @@
                                     ->take(2)
                                     ->implode('');
                             @endphp
-                            <li class="flex items-center justify-between gap-3">
-                                <div class="flex items-center gap-2.5 min-w-0">
-                                    <span class="w-7 h-7 rounded-full bg-primary-subtle text-primary text-xs font-medium inline-flex items-center justify-center shrink-0">
+                            <li class="flex items-center justify-between gap-sm">
+                                <div class="flex items-center gap-sm min-w-0">
+                                    <span class="w-lg h-lg rounded-pill bg-primary-subtle text-primary font-metadata text-metadata inline-flex items-center justify-center shrink-0">
                                         {{ $initials }}
                                     </span>
-                                    <span class="text-sm text-text-primary truncate">{{ $member->name }}</span>
+                                    <span class="font-body text-body text-text-primary truncate">{{ $member->name }}</span>
                                 </div>
-                                <span class="px-2 py-0.5 rounded-full bg-surface-subtle text-neutral-text text-xs font-medium capitalize whitespace-nowrap">
+                                <span class="px-sm py-0.5 rounded-pill bg-surface-subtle text-neutral-text font-metadata text-metadata uppercase whitespace-nowrap">
                                     {{ $member->pivot->project_role ?? 'member' }}
                                 </span>
                             </li>

@@ -1,13 +1,13 @@
 <x-app-layout>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        <div class="space-y-1">
-            <div class="flex items-center gap-2 text-sm text-text-secondary">
+    <div class="max-w-[1040px] mx-auto p-lg flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+            <div class="flex items-center gap-sm font-body text-body text-text-secondary">
                 <a href="{{ route('projects.index') }}" class="hover:text-text-primary">Projects</a>
                 <span>/</span>
-                <span class="text-text-primary font-medium">New project</span>
+                <span class="font-body text-body-medium text-text-primary">New project</span>
             </div>
-            <h1 class="text-2xl font-semibold tracking-tight text-text-primary">Create project</h1>
-            <p class="text-sm text-text-secondary">
+            <h1 class="font-title text-page-title text-text-primary">Create project</h1>
+            <p class="font-body text-body text-text-secondary">
                 Define project scope and governance inputs to compute the recommended delivery profile.
             </p>
         </div>

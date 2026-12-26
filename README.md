@@ -4,7 +4,7 @@ A project management web app built with **Laravel 13, Blade, Tailwind CSS, and A
 
 Nexus tracks projects with a suggested delivery profile (**Formal / Lite / Standard**), a **Draft → Active** lifecycle, and profile-aware behavior — for example, **Lite** projects hide the Sprints module entirely.
 
-> **Status:** Week 1 checkpoint complete — Users & Roles + Projects.
+> **Status:** Week 1 checkpoint complete (Users & Roles + Projects) + **UI-1 frontend pass** — landing page, sidebar shell, and Stitch-matched restyling of auth and Projects views. Backlog, Board, Sprints, Bugs, and the Attention Feed extension ship in Weeks 2–4.
 > Backlog, Board, Sprints, Bugs, and the Attention Feed extension ship in Weeks 2–4.
 
 ---
@@ -107,6 +107,9 @@ Seeded projects (created by `ProjectSeeder` via `ProjectProfileSuggester`):
 - **Lite** projects hide the Sprints tab (Blade partial `resources/views/projects/partials/tab-bar.blade.php`) and `/projects/{project}/sprints` returns a **200** disabled empty state instead of a 403/404.
 - Keys are 3–6 uppercase characters (`^[A-Z]{3,6}$`) and unique.
 - Views converted from the Stitch artboards in `docs/design/screens/` using `docs/DESIGN.md` v2.1 tokens (Inter / JetBrains Mono, warning `#CA8A04`).
+- **Landing page** at `/` for guests, redirecting authenticated users to `/projects`
+- **Sidebar + topbar app shell** (replacing the default Breeze top navigation)
+- **Stitch-matched styling** across auth and Projects views using the full `docs/DESIGN.md` token set in `tailwind.config.js`
 
 ### Not implemented yet
 
