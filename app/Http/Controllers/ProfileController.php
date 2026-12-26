@@ -7,6 +7,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -47,6 +48,18 @@ class ProfileController extends Controller
         ]);
 
         $user = $request->user();
+
+        // ── Block deletion if the user still owns projects ──
+        $ownedCount = $user->ownedProjects()->count();
+        if ($ownedCount > 0) {
+            return back()->withErrors([
+                'password' => "You still own {$ownedCount} "
+                    .Str::plural('project', $ownedCount)
+                    .'. Transfer ownership or delete '
+                    .($ownedCount === 1 ? 'it' : 'them')
+                    .' before deleting your account.',
+            ], 'userDeletion');
+        }
 
         Auth::logout();
 
