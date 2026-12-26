@@ -248,7 +248,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Projects Table (48px rows) -->
         <!-- COMPONENT: table-standard -->
-        <section data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full bg-surface border border-border rounded-card shadow-[0_1px_2px_rgba(17,24,39,0.06)] overflow-x-auto">
+        <section data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full bg-surface border border-border rounded-card shadow-[0_1px_2px_rgba(17,24,39,0.06)] overflow-visible">
           <table class="w-full border-collapse text-left">
             <thead class="bg-surface-subtle border-b border-border">
               <tr class="h-[48px]">
@@ -278,9 +278,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <td class="px-sm text-center"><span class="material-symbols-outlined text-section text-primary" title="Signed contract" aria-label="Signed contract">description</span></td>
                 <td class="px-md"><span class="w-lg h-lg rounded-pill bg-primary-subtle text-primary font-metadata text-metadata inline-flex items-center justify-center" data-design-text-token="metadata">AK</span></td>
                 <td class="px-md text-right">
-                  <button type="button" aria-label="Project actions" class="opacity-0 group-hover:opacity-100 focus:opacity-100 w-lg h-lg rounded-control text-text-secondary hover:bg-surface-subtle inline-flex items-center justify-center transition-opacity duration-state-change">
-                    <span class="material-symbols-outlined text-section" aria-hidden="true">more_horiz</span>
-                  </button>
+                  <div class="relative inline-block">
+                    <button type="button" aria-label="Project actions" aria-expanded="true" class="w-lg h-lg rounded-control text-text-primary bg-surface-subtle inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-section" aria-hidden="true">more_horiz</span>
+                    </button>
+                    <div role="menu" class="absolute right-0 top-[calc(100%+4px)] w-[160px] bg-surface border border-border rounded-card shadow-md p-xs z-20 text-left">
+                      <button type="button" role="menuitem" class="w-full h-[32px] px-sm rounded-control hover:bg-surface-subtle text-text-primary font-body text-body flex items-center text-left" data-design-text-token="body">
+                        Edit project
+                      </button>
+                      <div class="border-t border-border my-xs" role="separator"></div>
+                      <button type="button" role="menuitem" class="w-full h-[32px] px-sm rounded-control hover:bg-danger-subtle text-danger-text font-body text-body flex items-center text-left" data-design-text-token="body">
+                        Delete project
+                      </button>
+                    </div>
+                  </div>
                 </td>
               </tr>
               <tr class="group h-[48px] border border-transparent hover:border-border-strong hover:bg-bg-page transition-colors duration-state-change">
@@ -295,9 +306,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <td class="px-sm text-center"><span class="font-body text-body text-text-secondary" aria-label="No contract">—</span></td>
                 <td class="px-md"><span class="w-lg h-lg rounded-pill bg-surface-subtle text-neutral-text font-metadata text-metadata inline-flex items-center justify-center" data-design-text-token="metadata">DL</span></td>
                 <td class="px-md text-right">
-                  <button type="button" aria-label="Project actions" class="opacity-0 group-hover:opacity-100 focus:opacity-100 w-lg h-lg rounded-control text-text-secondary hover:bg-surface-subtle inline-flex items-center justify-center transition-opacity duration-state-change">
-                    <span class="material-symbols-outlined text-section" aria-hidden="true">more_horiz</span>
-                  </button>
+                  <div class="relative inline-block">
+                    <button type="button" aria-label="Project actions" class="opacity-0 group-hover:opacity-100 focus:opacity-100 w-lg h-lg rounded-control text-text-secondary hover:bg-surface-subtle inline-flex items-center justify-center transition-opacity duration-state-change">
+                      <span class="material-symbols-outlined text-section" aria-hidden="true">more_horiz</span>
+                    </button>
+                    <div role="menu" class="hidden group-hover:block group-focus-within:block absolute right-0 top-[calc(100%+4px)] w-[160px] bg-surface border border-border rounded-card shadow-md p-xs z-20 text-left">
+                      <button type="button" role="menuitem" class="w-full h-[32px] px-sm rounded-control hover:bg-surface-subtle text-text-primary font-body text-body flex items-center text-left" data-design-text-token="body">
+                        Edit project
+                      </button>
+                      <div class="border-t border-border my-xs" role="separator"></div>
+                      <button type="button" role="menuitem" class="w-full h-[32px] px-sm rounded-control hover:bg-danger-subtle text-danger-text font-body text-body flex items-center text-left" data-design-text-token="body">
+                        Delete project
+                      </button>
+                    </div>
+                  </div>
                 </td>
               </tr>
               <tr class="group h-[48px] border border-transparent hover:border-border-strong hover:bg-bg-page transition-colors duration-state-change">
@@ -312,9 +334,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <td class="px-sm text-center"><span class="font-body text-body text-text-secondary" aria-label="No contract">—</span></td>
                 <td class="px-md"><span class="w-lg h-lg rounded-pill bg-surface-subtle text-neutral-text font-metadata text-metadata inline-flex items-center justify-center" data-design-text-token="metadata">SH</span></td>
                 <td class="px-md text-right">
-                  <button type="button" aria-label="Project actions" class="opacity-0 group-hover:opacity-100 focus:opacity-100 w-lg h-lg rounded-control text-text-secondary hover:bg-surface-subtle inline-flex items-center justify-center transition-opacity duration-state-change">
-                    <span class="material-symbols-outlined text-section" aria-hidden="true">more_horiz</span>
-                  </button>
+                  <div class="relative inline-block">
+                    <button type="button" aria-label="Project actions" aria-expanded="true" class="w-lg h-lg rounded-control text-text-primary bg-surface-subtle inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-section" aria-hidden="true">more_horiz</span>
+                    </button>
+                    <div role="menu" class="absolute right-0 top-[calc(100%+4px)] w-[160px] bg-surface border border-border rounded-card shadow-md p-xs z-20 text-left">
+                      <button type="button" role="menuitem" class="w-full h-[32px] px-sm rounded-control hover:bg-surface-subtle text-text-primary font-body text-body flex items-center text-left" data-design-text-token="body">
+                        Edit project
+                      </button>
+                      <div class="border-t border-border my-xs" role="separator"></div>
+                      <div class="relative">
+                        <div role="tooltip" class="absolute bottom-full right-0 mb-xs px-sm py-xs rounded-control bg-text-primary text-on-primary font-metadata text-metadata whitespace-nowrap shadow-sm z-30 pointer-events-none" data-design-text-token="metadata">
+                          Admin only
+                        </div>
+                        <button type="button" role="menuitem" disabled aria-disabled="true" class="w-full h-[32px] px-sm rounded-control text-text-muted cursor-not-allowed font-body text-body flex items-center text-left" data-design-text-token="body">
+                          Delete project
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                 </td>
               </tr>
             </tbody>
