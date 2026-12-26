@@ -17,7 +17,7 @@ Nexus tracks projects with a suggested delivery profile (**Formal / Lite / Stand
 
 ## Install in 5 commands
 
-**Requirements:** PHP 8.3+ (8.4 recommended), Composer, Node 20+, and SQLite (bundled with PHP) or MySQL.
+**Requirements:** PHP 8.4.1+, Composer, Node 20+, and SQLite (bundled with PHP) or MySQL.
 
 ### macOS / Linux / Git Bash
 

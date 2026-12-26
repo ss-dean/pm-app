@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Project;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -95,5 +96,32 @@ class ProfileTest extends TestCase
             ->assertRedirect('/profile');
 
         $this->assertNotNull($user->fresh());
+    }
+
+    public function test_user_owning_projects_cannot_delete_account(): void
+    {
+        $pm = User::factory()->pm()->create();
+        Project::factory()->create(['owner_id' => $pm->id]);
+
+        $response = $this->actingAs($pm)->delete('/profile', [
+            'password' => 'password',
+        ]);
+
+        $response->assertSessionHasErrorsIn('userDeletion', 'password');
+        $this->assertAuthenticatedAs($pm);
+        $this->assertDatabaseHas('users', ['id' => $pm->id]);
+    }
+
+    public function test_user_without_owned_projects_can_still_delete_account(): void
+    {
+        $dev = User::factory()->developer()->create();
+
+        $response = $this->actingAs($dev)->delete('/profile', [
+            'password' => 'password',
+        ]);
+
+        $response->assertRedirect('/');
+        $this->assertGuest();
+        $this->assertDatabaseMissing('users', ['id' => $dev->id]);
     }
 }
