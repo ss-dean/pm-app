@@ -1,5 +1,11 @@
 # Nexus — Project Management System
 
+Group members:
+-So Sovandean
+-Peou Daluxe
+-Lep Mustafa
+-Chhan Raksmey
+
 A project management web app built with **Laravel 13, Blade, Tailwind CSS, and Alpine.js** for a 4-week group assignment.
 
 Nexus tracks projects with a suggested delivery profile (**Formal / Lite / Standard**), a **Draft → Active** lifecycle, and profile-aware behavior — for example, **Lite** projects hide the Sprints module entirely.
