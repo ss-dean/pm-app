@@ -1,15 +1,15 @@
 <x-app-layout>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        <div class="space-y-1">
-            <div class="flex items-center gap-2 text-sm text-text-secondary">
+    <div class="max-w-[1040px] mx-auto p-lg flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+            <div class="flex items-center gap-sm font-body text-body text-text-secondary">
                 <a href="{{ route('projects.index') }}" class="hover:text-text-primary">Projects</a>
                 <span>/</span>
-                <a href="{{ route('projects.show', $project) }}" class="hover:text-text-primary font-mono text-xs">{{ $project->key }}</a>
+                <a href="{{ route('projects.show', $project) }}" class="hover:text-text-primary font-task text-task-key">{{ $project->key }}</a>
                 <span>/</span>
-                <span class="text-text-primary font-medium">Edit</span>
+                <span class="font-body text-body-medium text-text-primary">Edit</span>
             </div>
-            <h1 class="text-2xl font-semibold tracking-tight text-text-primary">Edit project</h1>
-            <p class="text-sm text-text-secondary">
+            <h1 class="font-title text-page-title text-text-primary">Edit project</h1>
+            <p class="font-body text-body text-text-secondary">
                 Update project details and delivery profile. The project key is fixed after creation.
             </p>
         </div>

@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div x-data="{ showPassword: false, showConfirmPassword: false }" class="flex flex-col gap-md">
         <div>
-            <h1 class="font-title text-page-title text-text-primary">Create your account</h1>
+            <h1 class="font-title text-page-title text-text-primary">Sign up</h1>
             <p class="mt-xs font-body text-body text-text-secondary">
                 Start with a free account — you can invite your team later.
             </p>
@@ -128,7 +128,7 @@
                 type="submit"
                 class="mt-xs w-full h-[44px] rounded-control bg-primary hover:bg-primary-hover text-on-primary font-body text-body-medium flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover focus-visible:ring-offset-2"
             >
-                {{ __('Create account') }}
+                {{ __('Sign up') }}
             </button>
 
             <p class="font-metadata text-metadata font-normal tracking-normal text-text-secondary text-center">
