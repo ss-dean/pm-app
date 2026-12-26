@@ -50,7 +50,7 @@
                 <p class="font-body text-body text-text-secondary">No projects yet.</p>
             </section>
         @else
-            <section class="w-full bg-surface border border-border rounded-card shadow-[0_1px_2px_rgba(17,24,39,0.06)] overflow-x-auto">
+            <section class="w-full bg-surface border border-border rounded-card shadow-[0_1px_2px_rgba(17,24,39,0.06)] overflow-visible">
                 <table class="w-full border-collapse text-left">
                     <thead class="bg-surface-subtle border-b border-border">
                         <tr class="h-12">
@@ -62,11 +62,12 @@
                             <th scope="col" class="px-md font-metadata text-metadata uppercase text-neutral-text">Duration</th>
                             <th scope="col" class="px-md font-metadata text-metadata uppercase text-neutral-text">Criticality</th>
                             <th scope="col" class="px-md font-metadata text-metadata uppercase text-neutral-text">Owner</th>
+                            <th scope="col" class="px-md font-metadata text-metadata uppercase text-neutral-text text-right"><span class="sr-only">Actions</span></th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-border">
                         @foreach ($projects as $project)
-                            <tr class="h-12 hover:bg-bg-page transition-colors duration-state-change ease-state-change">
+                            <tr class="group h-12 hover:bg-bg-page transition-colors duration-state-change ease-state-change">
                                 <td class="px-md font-task text-task-key text-text-secondary whitespace-nowrap">
                                     {{ $project->key }}
                                 </td>
@@ -95,11 +96,82 @@
                                 <td class="px-md font-body text-body text-text-secondary whitespace-nowrap">
                                     {{ $project->owner?->name ?? '—' }}
                                 </td>
+                                <td class="px-md text-right">
+                                    <div
+                                        x-data="{ menuOpen: false }"
+                                        @click.outside="menuOpen = false"
+                                        @keydown.escape.window="menuOpen = false"
+                                        class="relative inline-block"
+                                    >
+                                        <button
+                                            type="button"
+                                            @click="menuOpen = !menuOpen"
+                                            aria-label="Project actions"
+                                            :aria-expanded="menuOpen.toString()"
+                                            :class="menuOpen ? 'opacity-100 text-text-primary bg-surface-subtle' : 'opacity-0 group-hover:opacity-100 focus:opacity-100 text-text-secondary hover:bg-surface-subtle'"
+                                            class="w-lg h-lg rounded-control inline-flex items-center justify-center transition-opacity duration-state-change ease-state-change"
+                                        >
+                                            <span class="material-symbols-outlined text-section" aria-hidden="true">more_horiz</span>
+                                        </button>
+
+                                        <div
+                                            x-show="menuOpen"
+                                            x-cloak
+                                            role="menu"
+                                            class="absolute right-0 top-[calc(100%+4px)] w-[160px] bg-surface border border-border rounded-card shadow-md p-xs z-20 text-left"
+                                        >
+                                            <a
+                                                href="{{ route('projects.edit', $project) }}"
+                                                role="menuitem"
+                                                class="w-full h-[32px] px-sm rounded-control hover:bg-surface-subtle text-text-primary font-body text-body flex items-center text-left"
+                                            >
+                                                Edit project
+                                            </a>
+                                            <div class="border-t border-border my-xs" role="separator"></div>
+                                            @can('delete', $project)
+                                                <button
+                                                    type="button"
+                                                    role="menuitem"
+                                                    @click="menuOpen = false; $dispatch('open-delete-project', {
+                                                        key: @js($project->key),
+                                                        meta: @js($project->name . ' · ' . $project->profile->label() . ' · ' . $project->status->label()),
+                                                        url: @js(route('projects.destroy', $project)),
+                                                    })"
+                                                    class="w-full h-[32px] px-sm rounded-control hover:bg-danger-subtle text-danger-text font-body text-body flex items-center text-left"
+                                                >
+                                                    Delete project
+                                                </button>
+                                            @else
+                                                <div class="relative group/delete">
+                                                    <button
+                                                        type="button"
+                                                        role="menuitem"
+                                                        disabled
+                                                        aria-disabled="true"
+                                                        aria-describedby="delete-row-tip-{{ $project->id }}"
+                                                        class="w-full h-[32px] px-sm rounded-control text-text-muted cursor-not-allowed font-body text-body flex items-center text-left"
+                                                    >
+                                                        Delete project
+                                                    </button>
+                                                    <div
+                                                        id="delete-row-tip-{{ $project->id }}"
+                                                        role="tooltip"
+                                                        class="pointer-events-none opacity-0 group-hover/delete:opacity-100 group-focus-within/delete:opacity-100 transition-opacity duration-state-change ease-state-change absolute bottom-full right-0 mb-xs px-sm py-xs rounded-control bg-text-primary text-on-primary font-metadata text-metadata whitespace-nowrap shadow-sm z-30"
+                                                    >
+                                                        Admin only
+                                                    </div>
+                                                </div>
+                                            @endcan
+                                        </div>
+                                    </div>
+                                </td>
                             </tr>
                         @endforeach
                     </tbody>
                 </table>
             </section>
         @endif
+
+        @include('projects.partials.delete-project-modal')
     </div>
 </x-app-layout>
