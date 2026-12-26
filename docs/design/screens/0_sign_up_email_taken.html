@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create your account (Email taken) — Nexus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-bg-page text-text-primary font-body antialiased flex flex-col min-h-screen">
+  <!-- TOP NAV (sticky, 64px, surface bg, 1px border-bottom) -->
+  <header class="sticky top-0 z-30 h-[64px] bg-surface border-b border-border">
+    <div class="max-w-[1120px] h-full mx-auto px-lg flex items-center justify-between gap-md">
+      <a href="/" class="flex items-center gap-sm whitespace-nowrap">
+        <span class="w-6 h-6 rounded-control bg-primary flex items-center justify-center text-on-primary shrink-0">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">deployed_code</span>
+        </span>
+        <span class="font-section text-section font-bold text-text-primary">Nexus</span>
+      </a>
+
+      <nav aria-label="Authentication" class="flex items-center gap-3">
+        <a
+          href="/login"
+          class="h-[36px] px-md rounded-control text-text-primary hover:bg-surface-subtle font-body text-body-medium inline-flex items-center justify-center whitespace-nowrap"
+          data-design-text-token="body-medium"
+        >
+          Sign in
+        </a>
+        <a
+          href="/signup"
+          class="h-[36px] px-md rounded-control bg-primary hover:bg-primary-hover text-on-primary font-body text-body-medium inline-flex items-center justify-center whitespace-nowrap"
+          data-design-text-token="body-medium"
+        >
+          Sign up
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Centered 400px Card -->
+  <main class="flex-1 flex items-center justify-center px-md py-xl">
+    <section class="w-full max-w-[400px] bg-surface border border-border rounded-card p-lg flex flex-col gap-md">
+      <!-- Muted note at top of card -->
+      <div class="bg-surface-subtle rounded-control p-sm">
+        <p class="font-metadata text-metadata font-normal text-neutral-text" data-design-text-token="metadata">
+          Demo accounts are seeded — see README for logins.
+        </p>
+      </div>
+
+      <div>
+        <h1 class="font-title text-page-title text-text-primary" data-design-text-token="page-title">Create your account</h1>
+        <p class="mt-xs font-body text-body text-text-secondary text-balance" data-design-text-token="body">
+          Start with a free account — you can invite your team later.
+        </p>
+      </div>
+
+      <form class="flex flex-col gap-3">
+        <div class="flex flex-col gap-xs">
+          <label for="full-name" class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">Full name</label>
+          <input
+            id="full-name"
+            type="text"
+            value="Alex Chen"
+            class="h-[40px] px-sm rounded-control border border-border bg-surface font-body text-body text-text-primary focus:outline-none focus:ring-2 focus:ring-primary"
+          >
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="work-email" class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">Work email</label>
+          <input
+            id="work-email"
+            type="email"
+            value="alex@acme.io"
+            aria-invalid="true"
+            aria-describedby="email-error"
+            class="h-[40px] px-sm rounded-control border border-danger bg-surface font-body text-body text-text-primary focus:outline-none focus:ring-2 focus:ring-danger"
+          >
+          <p id="email-error" class="font-metadata text-metadata font-normal text-danger-text" data-design-text-token="metadata">
+            email already taken
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="password" class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">Password</label>
+          <div class="relative">
+            <input
+              id="password"
+              type="password"
+              value="correct-horse-battery"
+              class="w-full h-[40px] pl-sm pr-10 rounded-control border border-border bg-surface font-body text-body text-text-primary focus:outline-none focus:ring-2 focus:ring-primary"
+            >
+            <button
+              type="button"
+              id="toggle-password"
+              aria-label="Show password"
+              class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-control text-text-secondary hover:text-text-primary flex items-center justify-center"
+            >
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+          <p class="font-metadata text-metadata font-normal text-text-secondary" data-design-text-token="metadata">
+            At least 12 characters.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="confirm-password" class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">Confirm password</label>
+          <input
+            id="confirm-password"
+            type="password"
+            value="correct-horse-battery"
+            class="h-[40px] px-sm rounded-control border border-border bg-surface font-body text-body text-text-primary focus:outline-none focus:ring-2 focus:ring-primary"
+          >
+        </div>
+
+        <button
+          type="button"
+          class="mt-xs w-full h-[44px] rounded-control bg-primary hover:bg-primary-hover text-on-primary font-body text-body-medium flex items-center justify-center"
+          data-design-text-token="body-medium"
+        >
+          Create account
+        </button>
+      </form>
+
+      <p class="font-body text-body text-text-secondary text-center" data-design-text-token="body">
+        Already have an account? <a href="/login" class="text-primary hover:underline font-body text-body-medium">Sign in</a>
+      </p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('toggle-password');
+      const input = document.getElementById('password');
+      if (!btn || !input) return;
+      btn.addEventListener('click', () => {
+        const isPass = input.type === 'password';
+        input.type = isPass ? 'text' : 'password';
+        btn.setAttribute('aria-label', isPass ? 'Hide password' : 'Show password');
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (icon) icon.textContent = isPass ? 'visibility_off' : 'visibility';
+      });
+    })();
+  </script>
+</body>
+</html>

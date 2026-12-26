@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus — Ship projects without the chaos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-bg-page text-text-primary font-body antialiased flex flex-col min-h-screen">
+  <!-- TOP NAV (sticky, 64px, surface bg, 1px border-bottom) -->
+  <header class="sticky top-0 z-30 h-[64px] bg-surface border-b border-border">
+    <div class="max-w-[1120px] h-full mx-auto px-lg flex items-center justify-between gap-md">
+      <a href="/" class="flex items-center gap-sm whitespace-nowrap">
+        <span class="w-6 h-6 rounded-control bg-primary flex items-center justify-center text-on-primary shrink-0">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">deployed_code</span>
+        </span>
+        <span class="font-section text-section font-bold text-text-primary">Nexus</span>
+      </a>
+
+      <nav aria-label="Authentication" class="flex items-center gap-3">
+        <a
+          href="/login"
+          class="h-[36px] px-md rounded-control text-text-primary hover:bg-surface-subtle font-body text-body-medium inline-flex items-center justify-center whitespace-nowrap"
+          data-design-text-token="body-medium"
+        >
+          Sign in
+        </a>
+        <a
+          href="/signup"
+          class="h-[36px] px-md rounded-control bg-primary hover:bg-primary-hover text-on-primary font-body text-body-medium inline-flex items-center justify-center whitespace-nowrap"
+          data-design-text-token="body-medium"
+        >
+          Sign up
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- SECTION 1 — HERO -->
+    <section
+      class="bg-bg-page pt-[96px] pb-[80px] px-lg"
+      style="background-image: radial-gradient(640px 320px at 50% 0%, rgba(239, 246, 255, 0.08), transparent 70%);"
+    >
+      <div class="max-w-[1120px] mx-auto flex flex-col items-center text-center">
+        <h1 class="text-5xl leading-tight font-bold tracking-tight text-text-primary max-w-[720px]">
+          Ship projects<br>without the chaos.
+        </h1>
+        <p class="mt-md text-lg leading-relaxed font-normal text-text-secondary max-w-[640px]">
+          Plan sprints, track bugs, and keep every project on schedule.
+        </p>
+        <div class="mt-lg flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="/signup"
+            class="h-[40px] px-md rounded-control bg-primary hover:bg-primary-hover text-on-primary font-body text-body-medium inline-flex items-center justify-center whitespace-nowrap"
+            data-design-text-token="body-medium"
+          >
+            Get started — it's free
+          </a>
+          <a
+            href="/login"
+            class="h-[40px] px-md rounded-control border border-border bg-surface hover:bg-surface-subtle text-text-primary font-body text-body-medium inline-flex items-center justify-center whitespace-nowrap"
+            data-design-text-token="body-medium"
+          >
+            Sign in
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 — FEATURES -->
+    <section class="py-[80px] px-lg">
+      <div class="max-w-[1120px] mx-auto flex flex-col gap-xl">
+        <div class="max-w-[640px]">
+          <h2 class="text-[32px] leading-tight font-semibold tracking-tight text-text-primary">
+            Everything you need, nothing you don't
+          </h2>
+          <p class="mt-sm text-base leading-normal font-normal text-text-secondary">
+            Focused workflows from backlog to release, without bloated configuration.
+          </p>
+        </div>
+
+        <!-- 3x2 Feature Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+          <!-- 1. Project profiles -->
+          <article class="bg-surface border border-border rounded-card p-lg flex flex-col">
+            <div class="w-[40px] h-[40px] rounded-card bg-primary-subtle text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+            </div>
+            <h3 class="mt-[12px] text-lg leading-snug font-semibold text-text-primary">Project profiles</h3>
+            <p class="mt-sm font-body text-body text-text-secondary leading-relaxed text-balance" data-design-text-token="body">
+              Formal, Lite, or Standard — the system suggests the right process for each project.
+            </p>
+          </article>
+
+          <!-- 2. Backlog & board -->
+          <article class="bg-surface border border-border rounded-card p-lg flex flex-col">
+            <div class="w-[40px] h-[40px] rounded-card bg-primary-subtle text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_kanban</span>
+            </div>
+            <h3 class="mt-[12px] text-lg leading-snug font-semibold text-text-primary">Backlog &amp; board</h3>
+            <p class="mt-sm font-body text-body text-text-secondary leading-relaxed text-balance" data-design-text-token="body">
+              Epics, stories, tasks, and bugs with drag-and-drop ordering and WIP-limited boards.
+            </p>
+          </article>
+
+          <!-- 3. Sprints -->
+          <article class="bg-surface border border-border rounded-card p-lg flex flex-col">
+            <div class="w-[40px] h-[40px] rounded-card bg-primary-subtle text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sprint</span>
+            </div>
+            <h3 class="mt-[12px] text-lg leading-snug font-semibold text-text-primary">Sprints</h3>
+            <p class="mt-sm font-body text-body text-text-secondary leading-relaxed text-balance" data-design-text-token="body">
+              Plan, start, and complete sprints with a built-in checklist and capacity guard.
+            </p>
+          </article>
+
+          <!-- 4. Bug routing -->
+          <article class="bg-surface border border-border rounded-card p-lg flex flex-col">
+            <div class="w-[40px] h-[40px] rounded-card bg-primary-subtle text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bug_report</span>
+            </div>
+            <h3 class="mt-[12px] text-lg leading-snug font-semibold text-text-primary">Bug routing</h3>
+            <p class="mt-sm font-body text-body text-text-secondary leading-relaxed text-balance" data-design-text-token="body">
+              S1 bugs wake the whole team; low-severity ones land in the triage queue.
+            </p>
+          </article>
+
+          <!-- 5. Working-day metrics -->
+          <article class="bg-surface border border-border rounded-card p-lg flex flex-col">
+            <div class="w-[40px] h-[40px] rounded-card bg-primary-subtle text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span>
+            </div>
+            <h3 class="mt-[12px] text-lg leading-snug font-semibold text-text-primary">Working-day metrics</h3>
+            <p class="mt-sm font-body text-body text-text-secondary leading-relaxed text-balance" data-design-text-token="body">
+              Card age, blocked days, and reopened count — measured in working days, not calendar days.
+            </p>
+          </article>
+
+          <!-- 6. Reports -->
+          <article class="bg-surface border border-border rounded-card p-lg flex flex-col">
+            <div class="w-[40px] h-[40px] rounded-card bg-primary-subtle text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span>
+            </div>
+            <h3 class="mt-[12px] text-lg leading-snug font-semibold text-text-primary">Reports</h3>
+            <p class="mt-sm font-body text-body text-text-secondary leading-relaxed text-balance" data-design-text-token="body">
+              Burndown, velocity, and attention feed — no dashboards you'll never open.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 — FINAL CTA -->
+    <section class="py-[96px] px-lg">
+      <div class="max-w-[720px] mx-auto flex flex-col items-center text-center">
+        <h2 class="text-[32px] leading-tight font-semibold tracking-tight text-text-primary">
+          Ready to try it?
+        </h2>
+        <p class="mt-sm text-base leading-normal font-normal text-text-secondary">
+          Set up your first project in under 5 minutes.
+        </p>
+        <div class="mt-lg flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="/signup"
+            class="h-[40px] px-md rounded-control bg-primary hover:bg-primary-hover text-on-primary font-body text-body-medium inline-flex items-center justify-center whitespace-nowrap"
+            data-design-text-token="body-medium"
+          >
+            Get started
+          </a>
+          <a
+            href="/login"
+            class="h-[40px] px-md rounded-control border border-border bg-surface hover:bg-surface-subtle text-text-primary font-body text-body-medium inline-flex items-center justify-center whitespace-nowrap"
+            data-design-text-token="body-medium"
+          >
+            Sign in
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-surface-subtle py-[64px] px-lg">
+    <div class="max-w-[1120px] mx-auto pt-lg border-t border-border flex flex-wrap items-center justify-between gap-md">
+      <span class="font-metadata text-metadata font-normal text-neutral-text" data-design-text-token="metadata">© 2026 Nexus</span>
+      <nav aria-label="Footer" class="flex items-center gap-lg flex-wrap">
+        <a href="#docs" class="font-body text-body text-neutral-text hover:text-text-primary" data-design-text-token="body">Docs</a>
+        <a href="#github" class="font-body text-body text-neutral-text hover:text-text-primary" data-design-text-token="body">GitHub</a>
+        <a href="#contact" class="font-body text-body text-neutral-text hover:text-text-primary" data-design-text-token="body">Contact</a>
+        <a href="#privacy" class="font-body text-body text-neutral-text hover:text-text-primary" data-design-text-token="body">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
