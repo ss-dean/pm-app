@@ -7,14 +7,17 @@ use Carbon\CarbonInterface;
 
 class WorkingDayCalculator
 {
+    public function __construct(private readonly ?string $timezone = null) {}
+
     /**
      * Count Mon-Fri working days elapsed in the half-open interval ($start, $end],
-     * normalized to start-of-day.
+     * normalized to start-of-day in the configured display timezone.
      */
     public function workingDaysBetween(CarbonInterface $start, ?CarbonInterface $end = null): int
     {
-        $startDay = $start->copy()->startOfDay();
-        $endDay = ($end ?? now())->copy()->startOfDay();
+        $timezone = $this->timezone ?? (string) config('app.display_timezone', 'Asia/Phnom_Penh');
+        $startDay = $start->copy()->setTimezone($timezone)->startOfDay();
+        $endDay = ($end ?? now())->copy()->setTimezone($timezone)->startOfDay();
 
         if ($endDay->lessThanOrEqualTo($startDay)) {
             return 0;

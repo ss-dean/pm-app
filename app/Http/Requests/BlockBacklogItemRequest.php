@@ -22,9 +22,17 @@ class BlockBacklogItemRequest extends FormRequest
      */
     public function rules(): array
     {
+        /** @var BacklogItem $item */
+        $item = $this->route('backlogItem');
+
         return [
             'blocked_reason' => ['required', 'string', 'max:255'],
-            'blocked_owner_id' => ['required', 'integer', Rule::exists('users', 'id')],
+            'blocked_owner_id' => [
+                'required',
+                'integer',
+                Rule::exists('project_user', 'user_id')
+                    ->where('project_id', $item->project_id),
+            ],
         ];
     }
 }

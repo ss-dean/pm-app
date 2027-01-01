@@ -19,8 +19,8 @@ class WorkingDayCalculatorTest extends TestCase
 
     public function test_same_day_returns_zero(): void
     {
-        $mondayMorning = Carbon::parse('2026-01-05 09:00:00');
-        $mondayEvening = Carbon::parse('2026-01-05 18:00:00');
+        $mondayMorning = Carbon::parse('2026-01-05 09:00:00', 'Asia/Phnom_Penh');
+        $mondayEvening = Carbon::parse('2026-01-05 18:00:00', 'Asia/Phnom_Penh');
 
         $this->assertSame(0, $this->calculator->workingDaysBetween($mondayMorning, $mondayEvening));
     }
@@ -45,11 +45,11 @@ class WorkingDayCalculatorTest extends TestCase
 
     public function test_weekends_are_excluded(): void
     {
-        $friday = Carbon::parse('2026-01-09 17:00:00');
-        $saturday = Carbon::parse('2026-01-10 09:00:00');
-        $sunday = Carbon::parse('2026-01-11 23:00:00');
-        $monday = Carbon::parse('2026-01-12 08:00:00');
-        $tuesday = Carbon::parse('2026-01-13 08:00:00');
+        $friday = Carbon::parse('2026-01-09 17:00:00', 'Asia/Phnom_Penh');
+        $saturday = Carbon::parse('2026-01-10 09:00:00', 'Asia/Phnom_Penh');
+        $sunday = Carbon::parse('2026-01-11 23:00:00', 'Asia/Phnom_Penh');
+        $monday = Carbon::parse('2026-01-12 08:00:00', 'Asia/Phnom_Penh');
+        $tuesday = Carbon::parse('2026-01-13 08:00:00', 'Asia/Phnom_Penh');
 
         $this->assertSame(0, $this->calculator->workingDaysBetween($friday, $saturday));
         $this->assertSame(0, $this->calculator->workingDaysBetween($friday, $sunday));
@@ -82,5 +82,23 @@ class WorkingDayCalculatorTest extends TestCase
 
         $item->setAttribute('blocked_since', Carbon::parse('2026-01-09 10:00:00')); // Friday
         $this->assertSame(1, $this->calculator->daysBlockedInWorkingDays($item, $monday));
+    }
+
+    public function test_monday_0800_to_tuesday_0600_local_time_in_phnom_penh_returns_one(): void
+    {
+        $mondayMorningLocal = Carbon::parse('2026-01-05 08:00:00', 'Asia/Phnom_Penh')->utc();
+        $tuesdayEarlyLocal = Carbon::parse('2026-01-06 06:00:00', 'Asia/Phnom_Penh')->utc();
+
+        $this->assertSame(1, $this->calculator->workingDaysBetween($mondayMorningLocal, $tuesdayEarlyLocal));
+    }
+
+    public function test_display_timezone_is_configurable(): void
+    {
+        config(['app.display_timezone' => 'UTC']);
+
+        $mondayMorningLocal = Carbon::parse('2026-01-05 08:00:00', 'Asia/Phnom_Penh')->utc();
+        $tuesdayEarlyLocal = Carbon::parse('2026-01-06 06:00:00', 'Asia/Phnom_Penh')->utc();
+
+        $this->assertSame(0, $this->calculator->workingDaysBetween($mondayMorningLocal, $tuesdayEarlyLocal));
     }
 }

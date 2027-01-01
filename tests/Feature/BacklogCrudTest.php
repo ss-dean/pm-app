@@ -260,6 +260,26 @@ class BacklogCrudTest extends TestCase
         Carbon::setTestNow();
     }
 
+    public function test_block_rejects_non_member_as_blocked_owner(): void
+    {
+        $pm = User::factory()->pm()->create();
+        $dev = User::factory()->developer()->create();
+        $outsider = User::factory()->developer()->create();
+        $project = Project::factory()->active()->create(['key' => 'TMP', 'owner_id' => $pm->id]);
+        $project->users()->attach([$pm->id => ['project_role' => 'owner'], $dev->id => ['project_role' => 'member']]);
+        $item = BacklogItem::factory()->for($project)->create(['key' => 'TMP-1']);
+
+        $this->actingAs($dev)
+            ->postJson(route('projects.backlog.block', [$project, $item]), [
+                'blocked_reason' => 'Waiting on external team',
+                'blocked_owner_id' => $outsider->id,
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('blocked_owner_id');
+
+        $this->assertFalse($item->fresh()->isBlocked());
+    }
+
     public function test_backlog_index_uses_eager_loading_without_n_plus_one(): void
     {
         $pm = User::factory()->pm()->create();
