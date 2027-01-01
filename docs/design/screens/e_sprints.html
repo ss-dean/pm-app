@@ -1,0 +1,395 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprints — Nexus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg-page': '#F9FAFB',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F3F4F6',
+        'border': '#E5E7EB',
+        'border-strong': '#D1D5DB',
+        'text-primary': '#111827',
+        'text-secondary': '#6B7280',
+        'text-muted': '#9CA3AF',
+        'primary': '#2563EB',
+        'primary-hover': '#1D4ED8',
+        'primary-subtle': '#EFF6FF',
+        'on-primary': '#FFFFFF',
+        'teal': '#0284C7',
+        'teal-subtle': '#E0F2FE',
+        'teal-text': '#0369A1',
+        'success': '#15803D',
+        'success-subtle': '#DCFCE7',
+        'on-success': '#FFFFFF',
+        'warning': '#CA8A04',
+        'warning-subtle': '#FEF9C3',
+        'warning-text': '#854D0E',
+        'danger': '#DC2626',
+        'danger-subtle': '#FEE2E2',
+        'danger-text': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'neutral-text': '#4B5563',
+      },
+      borderRadius: {
+        'chip': '4px',
+        'control': '6px',
+        'card': '8px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'metadata': ['"Inter"', 'sans-serif'],
+        'task': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'section': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'metadata': ['12px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '500' }],
+        'task-key': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-bg-page text-text-primary font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (240px) -->
+    <aside class="w-[240px] shrink-0 min-h-[1024px] bg-surface border-r border-border flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-[56px] px-md flex items-center gap-sm border-b border-border">
+          <div class="w-lg h-lg rounded-control bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-body" aria-hidden="true">deployed_code</span>
+          </div>
+          <span class="font-section text-section text-text-primary" data-design-text-token="section">Nexus</span>
+        </div>
+
+        <nav aria-label="Primary" class="p-sm flex flex-col gap-xs">
+          <a href="#projects" class="h-[40px] px-md rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center gap-sm font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">folder</span>
+            <span data-design-text-token="body-medium">Projects</span>
+          </a>
+          <a href="#board" class="h-[40px] px-md rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center gap-sm font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">view_kanban</span>
+            <span data-design-text-token="body-medium">Board</span>
+          </a>
+          <a href="#backlog" class="h-[40px] px-md rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center gap-sm font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">format_list_bulleted</span>
+            <span data-design-text-token="body-medium">Backlog</span>
+          </a>
+          <a href="#sprints" aria-current="page" class="h-[40px] px-md rounded-control bg-primary-subtle text-primary flex items-center gap-sm font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">sprint</span>
+            <span data-design-text-token="body-medium">Sprints</span>
+          </a>
+          <a href="#bugs" class="h-[40px] px-md rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center gap-sm font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">bug_report</span>
+            <span data-design-text-token="body-medium">Bugs</span>
+          </a>
+          <a href="#extension" class="h-[40px] px-md rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center gap-sm font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">extension</span>
+            <span data-design-text-token="body-medium">Extension</span>
+          </a>
+          <a href="#notifications" class="h-[40px] px-md rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center justify-between font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-section" aria-hidden="true">notifications</span>
+              <span data-design-text-token="body-medium">Notifications</span>
+            </span>
+            <span class="px-xs rounded-pill bg-danger text-on-danger font-metadata text-metadata tabular-nums" data-design-text-token="metadata">3</span>
+          </a>
+          <a href="#members" class="h-[40px] px-md rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center gap-sm font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">group</span>
+            <span data-design-text-token="body-medium">Members</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom-left Role Pill + Avatar Menu -->
+      <div class="p-md border-t border-border flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <span class="w-xl h-xl rounded-pill bg-primary-subtle text-primary font-metadata text-metadata flex items-center justify-center shrink-0" data-design-text-token="metadata">AK</span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-body text-body-medium text-text-primary truncate" data-design-text-token="body-medium">Amira Khalid</span>
+              <span class="w-fit px-sm py-0.5 rounded-pill bg-primary-subtle text-primary font-metadata text-metadata uppercase" data-design-text-token="metadata">PM</span>
+            </div>
+          </div>
+          <button type="button" aria-label="Account menu" class="w-lg h-lg rounded-control text-text-secondary hover:bg-surface-subtle flex items-center justify-center">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">more_vert</span>
+          </button>
+        </div>
+        <div class="flex items-center gap-md pt-xs border-t border-border">
+          <a href="#profile" class="font-metadata text-metadata uppercase text-text-secondary hover:text-text-primary" data-design-text-token="metadata">Profile</a>
+          <a href="#logout" class="font-metadata text-metadata uppercase text-danger-text hover:underline" data-design-text-token="metadata">Logout</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar (56px) -->
+      <header class="h-[56px] bg-surface border-b border-border px-lg flex items-center justify-between gap-md shrink-0">
+        <div class="flex items-center gap-sm min-w-0">
+          <span class="font-task text-task-key text-text-secondary" data-design-text-token="task-key">TMP</span>
+          <span class="font-section text-section text-text-primary truncate" data-design-text-token="section">Treasury Modernization</span>
+          <span class="px-sm py-xs rounded-pill bg-primary-subtle text-primary border border-border font-metadata text-metadata uppercase" data-design-text-token="metadata">Formal</span>
+          <span class="px-sm py-xs rounded-pill bg-success-subtle text-success font-metadata text-metadata uppercase" data-design-text-token="metadata">Active</span>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <button type="button" aria-label="Notifications (3 unread)" class="relative w-xl h-xl rounded-control border border-border bg-surface text-text-secondary hover:bg-surface-subtle flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-section" aria-hidden="true">notifications</span>
+            <span class="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-pill bg-danger text-on-danger font-metadata text-metadata flex items-center justify-center tabular-nums" data-design-text-token="metadata">3</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Project Tab Bar -->
+      <div class="bg-surface border-b border-border px-lg">
+        <nav aria-label="Project sections" class="flex items-center gap-lg overflow-x-auto">
+          <a href="#overview" class="py-sm border-b-2 border-transparent text-text-secondary hover:text-text-primary font-body text-body whitespace-nowrap" data-design-text-token="body">Overview</a>
+          <a href="#board" class="py-sm border-b-2 border-transparent text-text-secondary hover:text-text-primary font-body text-body whitespace-nowrap" data-design-text-token="body">Board</a>
+          <a href="#backlog" class="py-sm border-b-2 border-transparent text-text-secondary hover:text-text-primary font-body text-body whitespace-nowrap" data-design-text-token="body">Backlog</a>
+          <a href="#sprints" aria-current="page" class="py-sm border-b-2 border-primary text-primary font-body text-body-medium whitespace-nowrap" data-design-text-token="body-medium">Sprints</a>
+          <a href="#bugs" class="py-sm border-b-2 border-transparent text-text-secondary hover:text-text-primary font-body text-body whitespace-nowrap" data-design-text-token="body">Bugs</a>
+          <a href="#extension" class="py-sm border-b-2 border-transparent text-text-secondary hover:text-text-primary font-body text-body whitespace-nowrap" data-design-text-token="body">Extension</a>
+        </nav>
+      </div>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-lg flex flex-col gap-lg">
+        <!-- Header: Sprints + New sprint + Disabled Admin/PM only variant -->
+        <div class="flex flex-wrap items-start justify-between gap-md">
+          <div>
+            <h1 class="font-title text-page-title text-text-primary" data-design-text-token="page-title">Sprints</h1>
+            <p class="font-body text-body text-text-secondary" data-design-text-token="body">
+              Manage non-overlapping sprint iterations and capacity targets.
+            </p>
+          </div>
+
+          <div class="flex items-start gap-sm shrink-0">
+            <button type="button" class="h-[36px] px-md rounded-control bg-primary hover:bg-primary-hover text-on-primary font-body text-body-medium flex items-center gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" data-design-text-token="body-medium">
+              <span class="material-symbols-outlined text-body" aria-hidden="true">add</span>
+              <span>New sprint</span>
+            </button>
+
+            <div class="flex flex-col items-end">
+              <button type="button" disabled aria-disabled="true" class="h-[36px] px-md rounded-control bg-[#93C5FD] text-[#FFFFFF] font-body text-body-medium cursor-not-allowed flex items-center gap-xs" data-design-text-token="body-medium">
+                <span class="material-symbols-outlined text-body" aria-hidden="true">lock</span>
+                <span>New sprint</span>
+              </button>
+              <span role="tooltip" class="mt-xs px-sm py-xs rounded-control bg-text-primary text-on-primary font-metadata text-metadata whitespace-nowrap" data-design-text-token="metadata">
+                Admin or PM only
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Sprint Warning Banner -->
+        <div role="alert" class="px-md py-sm rounded-card bg-warning-subtle border border-warning/30 text-warning-text flex items-center gap-sm">
+          <span class="material-symbols-outlined text-section shrink-0" aria-hidden="true">warning</span>
+          <p class="font-body text-body-medium" data-design-text-token="body-medium">
+            Sprint 14 is active — only one sprint can be active per project
+          </p>
+        </div>
+
+        <!-- Sprints Table -->
+        <section class="bg-surface border border-border rounded-card overflow-visible">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-border bg-bg-page">
+                <th class="px-md py-sm font-metadata text-metadata uppercase text-text-secondary" data-design-text-token="metadata">Sprint</th>
+                <th class="px-md py-sm font-metadata text-metadata uppercase text-text-secondary" data-design-text-token="metadata">Goal</th>
+                <th class="px-md py-sm font-metadata text-metadata uppercase text-text-secondary" data-design-text-token="metadata">Dates</th>
+                <th class="px-md py-sm font-metadata text-metadata uppercase text-text-secondary" data-design-text-token="metadata">State</th>
+                <th class="px-md py-sm font-metadata text-metadata uppercase text-text-secondary" data-design-text-token="metadata">Points vs capacity</th>
+                <th class="px-md py-sm font-metadata text-metadata uppercase text-text-secondary" data-design-text-token="metadata">Items</th>
+                <th class="px-md py-sm font-metadata text-metadata uppercase text-text-secondary text-right" data-design-text-token="metadata">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <!-- Row 1: Planned Sprint (with open ⋯ menu) -->
+              <tr class="hover:bg-bg-page">
+                <td class="px-md py-md font-body text-body-medium text-text-primary whitespace-nowrap" data-design-text-token="body-medium">Sprint 15</td>
+                <td class="px-md py-md font-body text-body text-text-secondary" data-design-text-token="body">Partner audit export &amp; role-based sign-off</td>
+                <td class="px-md py-md font-body text-body text-text-secondary whitespace-nowrap tabular-nums" data-design-text-token="body">Jan 5 – Jan 19</td>
+                <td class="px-md py-md whitespace-nowrap">
+                  <span class="px-sm py-0.5 rounded-pill bg-surface-subtle text-neutral-text font-metadata text-metadata uppercase" data-design-text-token="metadata">Planned</span>
+                </td>
+                <td class="px-md py-md">
+                  <div class="w-[156px] flex flex-col gap-xs">
+                    <div class="flex items-center justify-between font-metadata text-metadata text-warning-text tabular-nums" data-design-text-token="metadata">
+                      <span>34 / 30 pts</span>
+                      <span>+4 over</span>
+                    </div>
+                    <div class="h-1.5 w-full rounded-pill bg-surface-subtle overflow-hidden">
+                      <div class="h-full w-full bg-warning rounded-pill"></div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-md py-md font-body text-body text-text-primary whitespace-nowrap tabular-nums" data-design-text-token="body">9 items</td>
+                <td class="px-md py-md text-right relative">
+                  <button type="button" aria-label="Sprint 15 actions" aria-expanded="true" class="w-lg h-lg rounded-control border border-border bg-surface text-text-primary hover:bg-surface-subtle inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-body" aria-hidden="true">more_horiz</span>
+                  </button>
+                  <!-- Open ⋯ menu -->
+                  <div role="menu" class="absolute right-md top-[48px] w-[180px] bg-surface border border-border rounded-card shadow-md p-xs z-20 text-left">
+                    <button type="button" role="menuitem" class="w-full h-[32px] px-sm rounded-control hover:bg-surface-subtle font-body text-body text-text-primary flex items-center justify-between">
+                      <span>Start</span>
+                      <span class="font-metadata text-metadata text-text-secondary">Admin/PM</span>
+                    </button>
+                    <button type="button" role="menuitem" disabled aria-disabled="true" title="Admin or PM only" class="w-full h-[32px] px-sm rounded-control text-text-muted cursor-not-allowed font-body text-body flex items-center justify-between">
+                      <span>Complete</span>
+                      <span class="font-metadata text-metadata text-text-muted">Admin/PM</span>
+                    </button>
+                    <button type="button" role="menuitem" class="w-full h-[32px] px-sm rounded-control hover:bg-danger-subtle font-body text-body text-danger-text flex items-center justify-between">
+                      <span>Delete</span>
+                      <span class="font-metadata text-metadata text-danger-text">Admin/PM</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 2: Active Sprint -->
+              <tr class="hover:bg-bg-page">
+                <td class="px-md py-md font-body text-body-medium text-text-primary whitespace-nowrap" data-design-text-token="body-medium">Sprint 14</td>
+                <td class="px-md py-md font-body text-body text-text-secondary" data-design-text-token="body">Multi-currency settlement &amp; ISO-20022 validation</td>
+                <td class="px-md py-md font-body text-body text-text-secondary whitespace-nowrap tabular-nums" data-design-text-token="body">Dec 22 – Jan 4</td>
+                <td class="px-md py-md whitespace-nowrap">
+                  <span class="px-sm py-0.5 rounded-pill bg-success-subtle text-success font-metadata text-metadata uppercase" data-design-text-token="metadata">Active</span>
+                </td>
+                <td class="px-md py-md">
+                  <div class="w-[156px] flex flex-col gap-xs">
+                    <div class="flex items-center justify-between font-metadata text-metadata text-text-secondary tabular-nums" data-design-text-token="metadata">
+                      <span>28 / 32 pts</span>
+                      <span>88%</span>
+                    </div>
+                    <div class="h-1.5 w-full rounded-pill bg-surface-subtle overflow-hidden">
+                      <div class="h-full w-[88%] bg-primary rounded-pill"></div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-md py-md font-body text-body text-text-primary whitespace-nowrap tabular-nums" data-design-text-token="body">7 items</td>
+                <td class="px-md py-md text-right relative">
+                  <button type="button" aria-label="Sprint 14 actions" aria-expanded="true" class="w-lg h-lg rounded-control border border-border bg-surface text-text-primary hover:bg-surface-subtle inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-body" aria-hidden="true">more_horiz</span>
+                  </button>
+                  <!-- Open ⋯ menu -->
+                  <div role="menu" class="absolute right-[208px] top-[40px] w-[224px] bg-surface border border-border rounded-card shadow-md p-xs z-20 text-left">
+                    <div class="flex flex-col">
+                      <button type="button" role="menuitem" disabled aria-disabled="true" title="Sprint is already active" class="w-full h-[32px] px-sm rounded-control text-text-muted cursor-not-allowed font-body text-body flex items-center justify-between">
+                        <span>Start</span>
+                        <span class="font-metadata text-metadata text-text-muted">Admin/PM</span>
+                      </button>
+                      <span role="tooltip" class="mx-sm mb-xs px-sm py-0.5 rounded-control bg-text-primary text-on-primary font-metadata text-metadata whitespace-nowrap w-fit">
+                        Sprint is already active
+                      </span>
+                    </div>
+                    <button type="button" role="menuitem" class="w-full h-[32px] px-sm rounded-control hover:bg-surface-subtle font-body text-body text-text-primary flex items-center justify-between">
+                      <span>Complete</span>
+                      <span class="font-metadata text-metadata text-text-secondary">Admin/PM</span>
+                    </button>
+                    <div class="flex flex-col">
+                      <button type="button" role="menuitem" disabled aria-disabled="true" title="Only planned sprints can be deleted" class="w-full h-[32px] px-sm rounded-control text-text-muted cursor-not-allowed font-body text-body flex items-center justify-between">
+                        <span>Delete</span>
+                        <span class="font-metadata text-metadata text-text-muted">Admin/PM</span>
+                      </button>
+                      <span role="tooltip" class="mx-sm mb-xs px-sm py-0.5 rounded-control bg-text-primary text-on-primary font-metadata text-metadata whitespace-nowrap w-fit">
+                        Only planned sprints can be deleted
+                      </span>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 3: Completed Sprint (Visibly muted, actions disabled with tooltip) -->
+              <tr class="bg-bg-page">
+                <td class="px-md py-md font-body text-body-medium text-text-secondary whitespace-nowrap" data-design-text-token="body-medium">Sprint 13</td>
+                <td class="px-md py-md font-body text-body text-text-secondary" data-design-text-token="body">Core ledger postings &amp; idempotency keys</td>
+                <td class="px-md py-md font-body text-body text-text-secondary whitespace-nowrap tabular-nums" data-design-text-token="body">Dec 8 – Dec 21</td>
+                <td class="px-md py-md whitespace-nowrap">
+                  <span class="px-sm py-0.5 rounded-pill bg-surface-subtle text-neutral-text font-metadata text-metadata uppercase" data-design-text-token="metadata">Completed</span>
+                </td>
+                <td class="px-md py-md">
+                  <div class="w-[156px] flex flex-col gap-xs">
+                    <div class="flex items-center justify-between font-metadata text-metadata text-text-secondary tabular-nums" data-design-text-token="metadata">
+                      <span>30 / 30 pts</span>
+                      <span>100%</span>
+                    </div>
+                    <div class="h-1.5 w-full rounded-pill bg-surface-subtle overflow-hidden">
+                      <div class="h-full w-full bg-success rounded-pill"></div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-md py-md font-body text-body text-text-secondary whitespace-nowrap tabular-nums" data-design-text-token="body">11 items</td>
+                <td class="px-md py-md text-right">
+                  <div class="inline-flex flex-col items-end">
+                    <button type="button" disabled aria-disabled="true" aria-label="Completed sprints are read-only" class="w-lg h-lg rounded-control border border-border bg-surface-subtle text-text-secondary cursor-not-allowed inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-body" aria-hidden="true">lock</span>
+                    </button>
+                    <span role="tooltip" class="mt-xs px-sm py-xs rounded-control bg-text-primary text-on-primary font-metadata text-metadata whitespace-nowrap" data-design-text-token="metadata">
+                      Completed sprints are read-only
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Empty-state specimen -->
+        <section class="flex flex-col gap-sm">
+          <h2 class="text-[12px] leading-4 font-metadata uppercase tracking-wide text-text-muted" data-design-text-token="metadata">
+            Empty state reference — shown when a project has zero sprints
+          </h2>
+          <div class="border border-dashed border-[#D1D5DB] rounded-[8px] p-[48px] bg-surface flex flex-col items-center justify-center text-center gap-sm">
+            <span class="material-symbols-outlined text-[24px] text-text-secondary" aria-hidden="true">sprint</span>
+            <p class="font-body text-[14px] leading-5 text-text-secondary" data-design-text-token="body">
+              No sprints yet — create your first sprint.
+            </p>
+            <button type="button" class="h-[32px] px-sm rounded-control bg-primary hover:bg-primary-hover text-on-primary font-body text-body-medium inline-flex items-center justify-center" data-design-text-token="body-medium">
+              New sprint
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

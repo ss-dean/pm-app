@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Start Sprint 14 (Checklist Blocked) — Nexus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg-page': '#F9FAFB',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F3F4F6',
+        'border': '#E5E7EB',
+        'border-strong': '#D1D5DB',
+        'text-primary': '#111827',
+        'text-secondary': '#6B7280',
+        'text-muted': '#9CA3AF',
+        'primary': '#2563EB',
+        'primary-hover': '#1D4ED8',
+        'primary-subtle': '#EFF6FF',
+        'on-primary': '#FFFFFF',
+        'teal': '#0284C7',
+        'teal-subtle': '#E0F2FE',
+        'teal-text': '#0369A1',
+        'success': '#15803D',
+        'success-subtle': '#DCFCE7',
+        'on-success': '#FFFFFF',
+        'warning': '#CA8A04',
+        'warning-subtle': '#FEF9C3',
+        'warning-text': '#854D0E',
+        'danger': '#DC2626',
+        'danger-subtle': '#FEE2E2',
+        'danger-text': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'neutral-text': '#4B5563',
+      },
+      borderRadius: {
+        'chip': '4px',
+        'control': '6px',
+        'card': '8px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'metadata': ['"Inter"', 'sans-serif'],
+        'task': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'section': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'metadata': ['12px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '500' }],
+        'task-key': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-bg-page text-text-primary font-body antialiased min-h-[1024px] flex items-center justify-center p-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Modal 520px (Only item 2 fails, primary disabled) -->
+  <div role="dialog" aria-modal="true" aria-labelledby="modal-title-2" class="w-[520px] max-w-full bg-surface border border-border rounded-card shadow-lg overflow-hidden flex flex-col">
+    <!-- Modal Header -->
+    <header class="px-lg py-md border-b border-border flex items-center justify-between gap-md">
+      <h1 id="modal-title-2" class="font-section text-section text-text-primary" data-design-text-token="section">
+        Start Sprint 14
+      </h1>
+      <button type="button" aria-label="Close modal" class="w-xl h-xl rounded-control text-text-secondary hover:bg-surface-subtle hover:text-text-primary flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-section" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <!-- Modal Body -->
+    <div class="p-lg flex flex-col gap-md">
+      <p class="font-body text-body text-text-secondary" data-design-text-token="body">
+        Verify the sprint start checklist before activating Sprint 14.
+      </p>
+
+      <!-- Checklist Rows -->
+      <ul class="divide-y divide-border border border-border rounded-control overflow-hidden">
+        <!-- 1. Points 18 <= capacity 20 — pass -->
+        <li class="px-md py-sm bg-surface flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-section text-success shrink-0" aria-hidden="true">check_circle</span>
+            <span class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">
+              Points 28 ≤ capacity 32
+            </span>
+          </div>
+          <span class="px-sm py-0.5 rounded-pill bg-success-subtle text-success font-metadata text-metadata uppercase shrink-0" data-design-text-token="metadata">Pass</span>
+        </li>
+
+        <!-- 2. All items have an assignee — fail -->
+        <li class="px-md py-sm bg-danger-subtle/40 flex items-center justify-between gap-sm">
+          <div class="flex items-start gap-sm">
+            <span class="material-symbols-outlined text-section text-danger shrink-0 mt-0.5" aria-hidden="true">cancel</span>
+            <div class="flex flex-col gap-xs">
+              <span class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">
+                All items have an assignee
+              </span>
+              <div class="flex items-center gap-sm">
+                <span class="font-body text-body text-danger-text" data-design-text-token="body">2 items unassigned</span>
+                <a href="#unassigned-items" class="font-body text-body-medium text-primary hover:underline" data-design-text-token="body-medium">Show items</a>
+              </div>
+            </div>
+          </div>
+          <span class="px-sm py-0.5 rounded-pill bg-danger-subtle text-danger-text font-metadata text-metadata uppercase shrink-0" data-design-text-token="metadata">Fail</span>
+        </li>
+
+        <!-- 3. Sprint goal is set — pass -->
+        <li class="px-md py-sm bg-surface flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-section text-success shrink-0" aria-hidden="true">check_circle</span>
+            <span class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">
+              Sprint goal is set
+            </span>
+          </div>
+          <span class="px-sm py-0.5 rounded-pill bg-success-subtle text-success font-metadata text-metadata uppercase shrink-0" data-design-text-token="metadata">Pass</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Modal Footer -->
+    <footer class="px-lg py-md border-t border-border bg-bg-page flex items-center justify-end gap-sm">
+      <button type="button" class="h-[36px] px-md rounded-control border border-border bg-surface hover:bg-surface-subtle text-text-primary font-body text-body-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-design-text-token="body-medium">
+        Cancel
+      </button>
+      <button type="button" disabled aria-disabled="true" class="h-[36px] px-md rounded-control bg-[#93C5FD] text-[#FFFFFF] font-body text-body-medium cursor-not-allowed" data-design-text-token="body-medium">
+        Start sprint
+      </button>
+    </footer>
+  </div>
+
+
+</body></html>
