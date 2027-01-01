@@ -61,9 +61,12 @@ class UpdateBacklogItemRequest extends FormRequest
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {
+            /** @var Project $project */
+            $project = $this->route('project');
             /** @var BacklogItem $item */
             $item = $this->route('backlogItem');
             $requestedType = $this->input('type');
+            $requestedStatus = $this->input('status');
 
             if (
                 $item->isEpic()
@@ -73,6 +76,17 @@ class UpdateBacklogItemRequest extends FormRequest
                 $validator->errors()->add(
                     'type',
                     'Cannot change an Epic to another type while it still has child items.',
+                );
+            }
+
+            if (
+                $project->isDraft()
+                && $this->filled('status')
+                && $requestedStatus !== BacklogItemStatus::Todo->value
+            ) {
+                $validator->errors()->add(
+                    'status',
+                    'Project is a draft — activate the project to move cards.',
                 );
             }
         });

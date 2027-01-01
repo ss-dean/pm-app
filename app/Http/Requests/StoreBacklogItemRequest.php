@@ -10,6 +10,7 @@ use App\Models\Project;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class StoreBacklogItemRequest extends FormRequest
 {
@@ -51,5 +52,25 @@ class StoreBacklogItemRequest extends FormRequest
             ],
             'status' => ['nullable', Rule::enum(BacklogItemStatus::class)],
         ];
+    }
+
+    public function withValidator(Validator $validator): void
+    {
+        $validator->after(function (Validator $validator): void {
+            /** @var Project $project */
+            $project = $this->route('project');
+            $requestedStatus = $this->input('status');
+
+            if (
+                $project->isDraft()
+                && $this->filled('status')
+                && $requestedStatus !== BacklogItemStatus::Todo->value
+            ) {
+                $validator->errors()->add(
+                    'status',
+                    'Project is a draft — activate the project to move cards.',
+                );
+            }
+        });
     }
 }
