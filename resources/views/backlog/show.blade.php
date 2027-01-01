@@ -323,7 +323,7 @@
                         <p class="font-body text-body text-text-secondary">Not currently blocked.</p>
                     @endif
 
-                    @if ($canBlock)
+                    @if ($canBlock && $item->status !== \App\Enums\BacklogItemStatus::Done)
                         <form method="POST" action="{{ route('projects.backlog.block', [$project, $item]) }}" class="flex flex-col gap-sm">
                             @csrf
                             <div>
@@ -373,6 +373,8 @@
                                 </button>
                             </form>
                         @endif
+                    @elseif ($item->status === \App\Enums\BacklogItemStatus::Done)
+                        <p class="font-body text-xs text-text-secondary">Done items cannot be blocked.</p>
                     @endif
                 </section>
             </aside>

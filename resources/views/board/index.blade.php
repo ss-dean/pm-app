@@ -305,9 +305,10 @@
                                     </div>
 
                                     <div class="flex items-center gap-xs">
-                                        @if ($canBlock)
+                                        @if ($canBlock && $card->status !== \App\Enums\BacklogItemStatus::Done)
                                             <button
                                                 type="button"
+                                                data-block-button="{{ $card->id }}"
                                                 @click="openBlockModal({{ $card->id }}, @js($card->key), @js($card->blocked_reason ?? ''), @js($card->blocked_owner_id), @js($card->isBlocked()))"
                                                 class="p-1 rounded-chip text-text-muted hover:text-[#B91C1C] hover:bg-[#FEE2E2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                                 title="{{ $card->isBlocked() ? 'Manage block' : 'Mark blocked' }}"
@@ -677,6 +678,11 @@
                             const selectEl = cardEl.querySelector('select');
                             if (selectEl) {
                                 selectEl.value = data.item.status;
+                            }
+
+                            const blockBtn = cardEl.querySelector('[data-block-button]');
+                            if (blockBtn) {
+                                blockBtn.style.display = data.item.status === 'done' ? 'none' : '';
                             }
                         }
 

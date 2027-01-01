@@ -2,10 +2,12 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\BacklogItemStatus;
 use App\Models\BacklogItem;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class BlockBacklogItemRequest extends FormRequest
 {
@@ -33,6 +35,23 @@ class BlockBacklogItemRequest extends FormRequest
                 Rule::exists('project_user', 'user_id')
                     ->where('project_id', $item->project_id),
             ],
+        ];
+    }
+
+    /**
+     * @return array<int, callable(Validator): void>
+     */
+    public function after(): array
+    {
+        return [
+            function (Validator $validator): void {
+                /** @var BacklogItem $item */
+                $item = $this->route('backlogItem');
+
+                if ($item->status === BacklogItemStatus::Done) {
+                    $validator->errors()->add('status', 'Done items cannot be blocked.');
+                }
+            },
         ];
     }
 }

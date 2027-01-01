@@ -362,6 +362,30 @@ class BacklogCrudTest extends TestCase
         $this->assertFalse($item->fresh()->isBlocked());
     }
 
+    public function test_cannot_block_a_done_item(): void
+    {
+        $pm = User::factory()->pm()->create();
+        $dev = User::factory()->developer()->create();
+        $project = Project::factory()->active()->create(['key' => 'TMP', 'owner_id' => $pm->id]);
+        $project->users()->attach([$pm->id => ['project_role' => 'owner'], $dev->id => ['project_role' => 'member']]);
+        $item = BacklogItem::factory()->done()->for($project)->create(['key' => 'TMP-1']);
+
+        $this->actingAs($dev)
+            ->postJson(route('projects.backlog.block', [$project, $item]), [
+                'blocked_reason' => 'Cannot block done item',
+                'blocked_owner_id' => $pm->id,
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('status');
+
+        $this->assertFalse($item->fresh()->isBlocked());
+
+        $this->actingAs($dev)
+            ->get(route('projects.backlog.show', [$project, $item]))
+            ->assertOk()
+            ->assertDontSee('Mark Blocked');
+    }
+
     public function test_backlog_index_uses_eager_loading_without_n_plus_one(): void
     {
         $pm = User::factory()->pm()->create();
