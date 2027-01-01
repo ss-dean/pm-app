@@ -27,6 +27,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/projects/{project}', [ProjectController::class, 'update'])->name('projects.update');
     Route::post('/projects/{project}/activate', [ProjectController::class, 'activate'])->name('projects.activate');
     Route::get('/projects/{project}/sprints', [SprintController::class, 'index'])->name('projects.sprints');
+    Route::delete('/projects/{project}', [ProjectController::class, 'destroy'])->name('projects.destroy');
 
     Route::get('/projects/{project}/backlog', [BacklogItemController::class, 'index'])->name('projects.backlog.index');
     Route::post('/projects/{project}/backlog', [BacklogItemController::class, 'store'])->name('projects.backlog.store');

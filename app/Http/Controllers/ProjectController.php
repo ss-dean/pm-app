@@ -15,6 +15,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class ProjectController extends Controller
@@ -220,5 +221,28 @@ class ProjectController extends Controller
         $project->save();
 
         return back()->with('status', 'Project activated.');
+    }
+
+    public function destroy(Request $request, Project $project): RedirectResponse
+    {
+        Gate::authorize('delete', $project);
+
+        $request->validate([
+            'confirm_key' => ['required', 'string', Rule::in([$project->key])],
+        ], [
+            'confirm_key.required' => "Type {$project->key} to confirm deletion.",
+            'confirm_key.in' => "Type {$project->key} to confirm deletion.",
+        ]);
+
+        $projectKey = $project->key;
+        $projectName = $project->name;
+
+        DB::transaction(function () use ($project): void {
+            $project->delete();
+        });
+
+        return redirect()
+            ->route('projects.index')
+            ->with('status', "Project {$projectKey} ({$projectName}) deleted.");
     }
 }

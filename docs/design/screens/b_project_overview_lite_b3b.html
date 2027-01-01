@@ -285,6 +285,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </ul>
           </aside>
         </div>
+
+        <!-- Danger zone (Non-Admin role-gated state) -->
+        <section class="bg-surface border border-danger/30 rounded-card p-lg mt-2">
+          <h2 class="font-section text-section text-danger-text" data-design-text-token="section">Danger zone</h2>
+          <p class="mt-xs font-body text-body text-text-secondary" data-design-text-token="body">
+            Deleting this project permanently removes its backlog items, sprints, bugs, and history. This action cannot be undone.
+          </p>
+          <div class="mt-md flex justify-end">
+            <div class="relative inline-flex flex-col items-end">
+              <button type="button" disabled aria-disabled="true" aria-describedby="delete-project-admin-only-tip" class="bg-danger/50 text-white h-[36px] px-md rounded-control font-body text-body-medium flex items-center gap-xs cursor-not-allowed" data-design-text-token="body-medium">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                <span>Delete project</span>
+              </button>
+              <div id="delete-project-admin-only-tip" role="tooltip" class="mt-xs px-sm py-xs rounded-control bg-text-primary text-on-primary font-metadata text-metadata whitespace-nowrap" data-design-text-token="metadata">
+                Admin only
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   </div>
