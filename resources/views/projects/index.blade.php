@@ -52,7 +52,7 @@
         @else
             <section
                 @scroll="$dispatch('close-row-menus')"
-                class="w-full bg-surface border border-border rounded-card shadow-[0_1px_2px_rgba(17,24,39,0.06)] overflow-x-auto"
+                class="relative w-full bg-surface border border-border rounded-card shadow-[0_1px_2px_rgba(17,24,39,0.06)] overflow-x-auto"
             >
                 <table class="w-full border-collapse text-left">
                     <thead class="bg-surface-subtle border-b border-border">
