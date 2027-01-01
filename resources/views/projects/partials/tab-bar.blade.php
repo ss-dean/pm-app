@@ -15,15 +15,23 @@
             Overview
         </a>
 
-        <span aria-disabled="true" class="{{ $disabledClasses }}">
-            <span>Board</span>
-            <span class="px-1.5 py-0.5 rounded bg-surface-subtle text-neutral-text text-[10px] font-medium uppercase tracking-wider">Week 2</span>
-        </span>
+        <a
+            href="{{ route('projects.board.index', $project) }}"
+            data-testid="board-tab"
+            @if ($activeTab === 'board') aria-current="page" @endif
+            class="{{ $activeTab === 'board' ? $activeClasses : $inactiveClasses }}"
+        >
+            Board
+        </a>
 
-        <span aria-disabled="true" class="{{ $disabledClasses }}">
-            <span>Backlog</span>
-            <span class="px-1.5 py-0.5 rounded bg-surface-subtle text-neutral-text text-[10px] font-medium uppercase tracking-wider">Week 2</span>
-        </span>
+        <a
+            href="{{ route('projects.backlog.index', $project) }}"
+            data-testid="backlog-tab"
+            @if ($activeTab === 'backlog') aria-current="page" @endif
+            class="{{ $activeTab === 'backlog' ? $activeClasses : $inactiveClasses }}"
+        >
+            Backlog
+        </a>
 
         @unless ($project->profile->hidesSprints())
             <a

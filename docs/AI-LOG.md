@@ -20,3 +20,12 @@
 | Date | Agent | Goal | Prompt / tool usage | Files changed | Kept / rejected | Commit SHA |
 |---|---|---|---|---|---|---|
 | 2026-12-26 | Codex CLI (+ local Stitch artboards) | UI-1b: close remaining Stitch design gaps | Plan/audit + implement + verify prompts; compared local Stitch artboards (Stitch MCP not called) | `resources/views/auth/register.blade.php`, `resources/views/projects/create.blade.php`, `resources/views/projects/edit.blade.php`, `resources/views/projects/index.blade.php`, `resources/views/projects/partials/form.blade.php`, `resources/views/projects/show.blade.php` | Kept: all route names, form fields, JSON contract, Lite copy. Rejected: duplicate enabled/disabled buttons, out-of-scope pages | `<PENDING_COMMIT_SHA>` |
+
+## Entry 3 — Week 2 (P1) Backlog (§C) & Board (§D)
+- **Date:** 2027-01-01
+- **Tool:** `agy`
+- **Goal:** Implement §C Backlog and §D Board with Enums, domain services, policies, Form Requests, thin controllers, drag-and-drop Blade/Alpine views, demo seeder, and unit/feature tests.
+- **Prompt Summary:** Planned Week 2 (P1) via `/planning`, confirmed role matrix (Admin/PM/PO manage backlog; project members move cards & block/unblock; Admin/PM configure WIP limits), priority enum (`Low`/`Medium`/`High`/`Critical`), Draft board guard (`422`), and deferred `sprint_id` to Week 3; implemented full stack and verified with `migrate:fresh --seed`, Pint, `npm run build`, and PHPUnit.
+- **Kept / Rejected:** Kept exact `docs/erd.md` table/columns (`backlog_items`, `item_status_histories`), `docs/DESIGN.md` v2.1 tokens, atomic `projects.item_sequence` key generator (`TMP-1`, `TMP-2`...), soft WIP limits with `OVER LIMIT` highlighting, Mon–Fri `WorkingDayCalculator`, and eager loading (`with()`). Deferred `sprint_id` until Week 3; kept Sprints/Bugs/G2/G1/G3/G4 out of scope.
+- **Verification:** `php artisan migrate:fresh --seed` passed, `npm run build` passed, `vendor/bin/pint --dirty --format agent` passed, `php artisan test --compact` passed (72 tests, 268 assertions).
+- **Commit SHA:** `<PENDING_COMMIT_SHA>`
