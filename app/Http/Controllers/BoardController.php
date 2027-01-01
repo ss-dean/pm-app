@@ -29,9 +29,15 @@ class BoardController extends Controller
     {
         Gate::authorize('viewAny', [BacklogItem::class, $project]);
 
+        $stringFilter = static function (string $key) use ($request): string {
+            $value = $request->query($key);
+
+            return is_string($value) ? $value : '';
+        };
+
         $filters = [
-            'type' => (string) $request->query('type', ''),
-            'assignee_id' => (string) $request->query('assignee_id', ''),
+            'type' => $stringFilter('type'),
+            'assignee_id' => $stringFilter('assignee_id'),
             'blocked' => $request->boolean('blocked'),
         ];
 

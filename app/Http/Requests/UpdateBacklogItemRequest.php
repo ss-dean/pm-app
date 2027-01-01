@@ -47,7 +47,12 @@ class UpdateBacklogItemRequest extends FormRequest
             'acceptance_criteria' => ['nullable', 'string'],
             'story_points' => ['nullable', 'integer', 'min:0', 'max:100'],
             'priority' => ['required', Rule::enum(BacklogItemPriority::class)],
-            'assignee_id' => ['nullable', 'integer', Rule::exists('users', 'id')],
+            'assignee_id' => [
+                'nullable',
+                'integer',
+                Rule::exists('project_user', 'user_id')
+                    ->where('project_id', $project->id),
+            ],
             'status' => ['nullable', Rule::enum(BacklogItemStatus::class)],
             'status_note' => ['nullable', 'string', 'max:255'],
         ];

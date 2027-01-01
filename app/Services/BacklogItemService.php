@@ -205,31 +205,32 @@ class BacklogItemService
     {
         DB::transaction(function () use ($project, $orderedIds): void {
             $orderedIds = array_values(array_map('intval', $orderedIds));
-            $position = 0;
 
-            foreach ($orderedIds as $itemId) {
-                $updated = $project->backlogItems()
-                    ->whereKey($itemId)
-                    ->update(['position' => $position]);
-
-                if ($updated > 0) {
-                    $position++;
-                }
+            if ($orderedIds === []) {
+                return;
             }
 
-            // Preserve relative order for any project items omitted (e.g. when filtered).
-            $remainingIds = $project->backlogItems()
-                ->whereNotIn('id', $orderedIds)
+            $targetItems = $project->backlogItems()
+                ->whereIn('id', $orderedIds)
                 ->orderBy('position')
                 ->orderBy('id')
-                ->pluck('id');
+                ->get(['id', 'position']);
 
-            foreach ($remainingIds as $remainingId) {
+            if ($targetItems->isEmpty()) {
+                return;
+            }
+
+            $slots = $targetItems->pluck('position')->values()->all();
+            $validIdSet = $targetItems->pluck('id')->flip();
+            $filteredOrderedIds = array_values(array_filter(
+                $orderedIds,
+                fn (int $id): bool => $validIdSet->has($id),
+            ));
+
+            foreach ($filteredOrderedIds as $index => $itemId) {
                 $project->backlogItems()
-                    ->whereKey($remainingId)
-                    ->update(['position' => $position]);
-
-                $position++;
+                    ->whereKey($itemId)
+                    ->update(['position' => $slots[$index]]);
             }
         });
     }
