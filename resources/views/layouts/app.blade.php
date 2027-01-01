@@ -164,7 +164,7 @@
 
                         <span
                             aria-disabled="true"
-                            title="Coming in Week 2"
+                            title="Coming soon"
                             class="h-[40px] px-md rounded-control flex items-center justify-between text-text-secondary opacity-60 cursor-not-allowed font-body text-body-medium"
                         >
                             <span class="flex items-center gap-sm">
@@ -176,7 +176,7 @@
 
                         <span
                             aria-disabled="true"
-                            title="Coming in Week 3 (G2 Attention Feed)"
+                            title="Coming soon"
                             class="h-[40px] px-md rounded-control flex items-center justify-between text-text-secondary opacity-60 cursor-not-allowed font-body text-body-medium"
                         >
                             <span class="flex items-center gap-sm">
@@ -188,7 +188,7 @@
 
                         <span
                             aria-disabled="true"
-                            title="Coming in Week 3"
+                            title="Coming soon"
                             class="h-[40px] px-md rounded-control flex items-center justify-between text-text-secondary opacity-60 cursor-not-allowed font-body text-body-medium"
                         >
                             <span class="flex items-center gap-sm">
@@ -200,7 +200,7 @@
 
                         <span
                             aria-disabled="true"
-                            title="Coming in Week 2"
+                            title="Coming soon"
                             class="h-[40px] px-md rounded-control flex items-center justify-between text-text-secondary opacity-60 cursor-not-allowed font-body text-body-medium"
                         >
                             <span class="flex items-center gap-sm">
