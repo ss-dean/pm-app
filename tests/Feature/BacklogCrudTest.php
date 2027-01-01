@@ -207,6 +207,86 @@ class BacklogCrudTest extends TestCase
             ->assertJsonValidationErrors('ordered_ids.1');
     }
 
+    public function test_filtered_reorder_swaps_only_among_existing_positions(): void
+    {
+        $pm = User::factory()->pm()->create();
+        $project = Project::factory()->active()->create(['key' => 'TMP', 'owner_id' => $pm->id]);
+
+        $items = [];
+        for ($i = 1; $i <= 8; $i++) {
+            $items[$i] = BacklogItem::factory()->for($project)->create([
+                'key' => "TMP-{$i}",
+                'position' => $i - 1,
+                'priority' => in_array($i, [3, 7], true) ? BacklogItemPriority::Medium : BacklogItemPriority::Low,
+            ]);
+        }
+
+        // Filtered view (priority=medium) only sees TMP-3 and TMP-7; swapping them swaps positions 2 and 6.
+        $this->actingAs($pm)
+            ->postJson(route('projects.backlog.reorder', $project), [
+                'ordered_ids' => [$items[7]->id, $items[3]->id],
+            ])
+            ->assertOk();
+
+        $orderedKeys = $project->backlogItems()
+            ->orderBy('position')
+            ->orderBy('id')
+            ->pluck('key')
+            ->all();
+
+        $this->assertSame(
+            ['TMP-1', 'TMP-2', 'TMP-7', 'TMP-4', 'TMP-5', 'TMP-6', 'TMP-3', 'TMP-8'],
+            $orderedKeys,
+        );
+    }
+
+    public function test_backlog_treats_non_string_filters_as_empty(): void
+    {
+        $pm = User::factory()->pm()->create();
+        $project = Project::factory()->active()->create(['key' => 'TMP', 'owner_id' => $pm->id]);
+        BacklogItem::factory()->for($project)->create(['key' => 'TMP-1', 'title' => 'Visible item']);
+
+        $this->actingAs($pm)
+            ->get(route('projects.backlog.index', $project).'?type[]=a&search[]=a&status[]=a')
+            ->assertOk()
+            ->assertSee('Visible item');
+    }
+
+    public function test_create_and_update_reject_non_member_assignee(): void
+    {
+        $pm = User::factory()->pm()->create();
+        $outsider = User::factory()->developer()->create();
+        $project = Project::factory()->active()->create(['key' => 'TMP', 'owner_id' => $pm->id]);
+        $project->users()->attach([$pm->id => ['project_role' => 'owner']]);
+
+        $this->actingAs($pm)
+            ->postJson(route('projects.backlog.store', $project), [
+                'type' => BacklogItemType::Story->value,
+                'title' => 'Story with invalid assignee',
+                'priority' => BacklogItemPriority::Medium->value,
+                'assignee_id' => $outsider->id,
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('assignee_id');
+
+        $item = BacklogItem::factory()->for($project)->create([
+            'key' => 'TMP-1',
+            'assignee_id' => $pm->id,
+        ]);
+
+        $this->actingAs($pm)
+            ->putJson(route('projects.backlog.update', [$project, $item]), [
+                'type' => $item->type->value,
+                'title' => $item->title,
+                'priority' => $item->priority->value,
+                'assignee_id' => $outsider->id,
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('assignee_id');
+
+        $this->assertSame($pm->id, $item->fresh()->assignee_id);
+    }
+
     public function test_block_and_unblock_tracks_reason_owner_and_working_days(): void
     {
         Carbon::setTestNow(Carbon::parse('2026-01-09 10:00:00')); // Friday

@@ -30,13 +30,19 @@ class BacklogItemController extends Controller
     {
         Gate::authorize('viewAny', [BacklogItem::class, $project]);
 
+        $stringFilter = static function (string $key) use ($request): string {
+            $value = $request->query($key);
+
+            return is_string($value) ? $value : '';
+        };
+
         $filters = [
-            'type' => (string) $request->query('type', ''),
-            'status' => (string) $request->query('status', ''),
-            'priority' => (string) $request->query('priority', ''),
-            'epic_id' => (string) $request->query('epic_id', ''),
-            'assignee_id' => (string) $request->query('assignee_id', ''),
-            'search' => trim((string) $request->query('search', '')),
+            'type' => $stringFilter('type'),
+            'status' => $stringFilter('status'),
+            'priority' => $stringFilter('priority'),
+            'epic_id' => $stringFilter('epic_id'),
+            'assignee_id' => $stringFilter('assignee_id'),
+            'search' => trim($stringFilter('search')),
         ];
 
         $query = $project->backlogItems()

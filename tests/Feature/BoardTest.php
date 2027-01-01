@@ -369,4 +369,16 @@ class BoardTest extends TestCase
         $this->assertNull($item->blocked_owner_id);
         $this->assertNull($item->blocked_since);
     }
+
+    public function test_board_treats_non_string_filters_as_empty(): void
+    {
+        $pm = User::factory()->pm()->create();
+        $project = Project::factory()->active()->create(['key' => 'TMP', 'owner_id' => $pm->id]);
+        BacklogItem::factory()->todo()->for($project)->create(['key' => 'TMP-1', 'title' => 'Board card']);
+
+        $this->actingAs($pm)
+            ->get(route('projects.board.index', $project).'?type[]=a')
+            ->assertOk()
+            ->assertSee('Board card');
+    }
 }
