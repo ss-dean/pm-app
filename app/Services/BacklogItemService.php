@@ -171,6 +171,9 @@ class BacklogItemService
 
             if ($toStatus === BacklogItemStatus::Done) {
                 $locked->done_at = $now;
+                $locked->blocked_reason = null;
+                $locked->blocked_owner_id = null;
+                $locked->blocked_since = null;
             } elseif ($fromStatus === BacklogItemStatus::Done) {
                 $locked->done_at = null;
                 $locked->reopened_count += 1;

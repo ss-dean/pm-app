@@ -335,4 +335,38 @@ class BoardTest extends TestCase
 
         Carbon::setTestNow();
     }
+
+    public function test_moving_blocked_card_to_done_clears_block_fields(): void
+    {
+        $pm = User::factory()->pm()->create();
+        $dev = User::factory()->developer()->create();
+        $project = Project::factory()->active()->create(['key' => 'TMP', 'owner_id' => $pm->id]);
+        $project->users()->attach([
+            $pm->id => ['project_role' => 'owner'],
+            $dev->id => ['project_role' => 'member'],
+        ]);
+
+        $item = BacklogItem::factory()->inProgress()->for($project)->create([
+            'key' => 'TMP-1',
+            'blocked_reason' => 'Waiting on API',
+            'blocked_owner_id' => $pm->id,
+            'blocked_since' => now()->subDay(),
+        ]);
+
+        $this->actingAs($dev)
+            ->postJson(route('projects.board.move', $project), [
+                'item_id' => $item->id,
+                'status' => BacklogItemStatus::Done->value,
+                'ordered_ids' => [$item->id],
+            ])
+            ->assertOk()
+            ->assertJsonPath('item.status', 'done');
+
+        $item->refresh();
+        $this->assertSame(BacklogItemStatus::Done, $item->status);
+        $this->assertFalse($item->isBlocked());
+        $this->assertNull($item->blocked_reason);
+        $this->assertNull($item->blocked_owner_id);
+        $this->assertNull($item->blocked_since);
+    }
 }
