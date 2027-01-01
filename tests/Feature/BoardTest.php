@@ -279,4 +279,60 @@ class BoardTest extends TestCase
 
         $this->assertSame($smallCount, $largeCount);
     }
+
+    public function test_board_renders_mon_fri_age_and_blocked_pill_with_reason_owner_and_days(): void
+    {
+        Carbon::setTestNow(Carbon::parse('2026-01-09 10:00:00')); // Friday
+
+        $pm = User::factory()->pm()->create(['name' => 'Pat Manager']);
+        $dev = User::factory()->developer()->create();
+        $project = Project::factory()->active()->create(['key' => 'TMP', 'owner_id' => $pm->id]);
+        $project->users()->attach([
+            $pm->id => ['project_role' => 'owner'],
+            $dev->id => ['project_role' => 'member'],
+        ]);
+
+        $item = app(BacklogItemService::class)->create($project, $pm, [
+            'type' => BacklogItemType::Story,
+            'title' => 'Verify board working-day metrics',
+            'priority' => BacklogItemPriority::Medium,
+        ]);
+
+        $this->actingAs($dev)
+            ->postJson(route('projects.board.move', $project), [
+                'item_id' => $item->id,
+                'status' => BacklogItemStatus::InProgress->value,
+                'ordered_ids' => [$item->id],
+            ])
+            ->assertOk();
+
+        // Advance to following Monday (Fri -> Mon = 1 Mon-Fri working day).
+        Carbon::setTestNow(Carbon::parse('2026-01-12 10:00:00'));
+
+        $this->actingAs($dev)
+            ->get(route('projects.board.index', $project))
+            ->assertOk()
+            ->assertSee($item->key)
+            ->assertSee('1d');
+
+        // Block the item on Monday, then advance to Wednesday (2 working days blocked, 3 working days age).
+        $this->actingAs($dev)
+            ->post(route('projects.backlog.block', [$project, $item]), [
+                'blocked_reason' => 'Waiting on API schema',
+                'blocked_owner_id' => $pm->id,
+            ])
+            ->assertRedirect();
+
+        Carbon::setTestNow(Carbon::parse('2026-01-14 10:00:00'));
+
+        $this->actingAs($dev)
+            ->get(route('projects.board.index', $project))
+            ->assertOk()
+            ->assertSee('3d')
+            ->assertSee('Blocked 2d')
+            ->assertSee('Waiting on API schema')
+            ->assertSee('Owner: Pat Manager');
+
+        Carbon::setTestNow();
+    }
 }
