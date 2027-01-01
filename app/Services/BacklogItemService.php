@@ -315,6 +315,12 @@ class BacklogItemService
      */
     public function block(BacklogItem $item, string $reason, int $ownerId): BacklogItem
     {
+        if ($item->status === BacklogItemStatus::Done) {
+            throw ValidationException::withMessages([
+                'status' => ['Done items cannot be blocked.'],
+            ]);
+        }
+
         $item->blocked_reason = trim($reason);
         $item->blocked_owner_id = $ownerId;
         $item->blocked_since = $item->blocked_since ?? now();

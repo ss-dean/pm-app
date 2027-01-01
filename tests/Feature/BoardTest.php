@@ -370,6 +370,26 @@ class BoardTest extends TestCase
         $this->assertNull($item->blocked_since);
     }
 
+    public function test_board_hides_block_button_on_done_cards(): void
+    {
+        $pm = User::factory()->pm()->create();
+        $dev = User::factory()->developer()->create();
+        $project = Project::factory()->active()->create(['key' => 'TMP', 'owner_id' => $pm->id]);
+        $project->users()->attach([
+            $pm->id => ['project_role' => 'owner'],
+            $dev->id => ['project_role' => 'member'],
+        ]);
+
+        $todoItem = BacklogItem::factory()->todo()->for($project)->create(['key' => 'TMP-1']);
+        $doneItem = BacklogItem::factory()->done()->for($project)->create(['key' => 'TMP-2']);
+
+        $this->actingAs($dev)
+            ->get(route('projects.board.index', $project))
+            ->assertOk()
+            ->assertSee('Mark '.$todoItem->key.' blocked')
+            ->assertDontSee('Mark '.$doneItem->key.' blocked');
+    }
+
     public function test_board_treats_non_string_filters_as_empty(): void
     {
         $pm = User::factory()->pm()->create();
