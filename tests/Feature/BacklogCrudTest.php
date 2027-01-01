@@ -6,12 +6,14 @@ use App\Enums\BacklogItemPriority;
 use App\Enums\BacklogItemStatus;
 use App\Enums\BacklogItemType;
 use App\Models\BacklogItem;
+use App\Models\ItemStatusHistory;
 use App\Models\Project;
 use App\Models\User;
 use App\Services\BacklogItemService;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
 class BacklogCrudTest extends TestCase
@@ -415,5 +417,105 @@ class BacklogCrudTest extends TestCase
         $this->actingAs($pm)
             ->get(route('projects.backlog.show', [$projectA, $itemInB]))
             ->assertNotFound();
+    }
+
+    public function test_draft_project_rejects_non_todo_status_on_create_and_update_while_allowing_other_edits(): void
+    {
+        $pm = User::factory()->pm()->create();
+        $project = Project::factory()->draft()->create(['key' => 'TMP', 'owner_id' => $pm->id]);
+        $project->users()->attach([$pm->id => ['project_role' => 'owner']]);
+
+        // Creating without status or with Todo succeeds and stays in To do.
+        $this->actingAs($pm)
+            ->post(route('projects.backlog.store', $project), [
+                'type' => BacklogItemType::Story->value,
+                'title' => 'Draft story',
+                'priority' => BacklogItemPriority::Medium->value,
+            ])
+            ->assertRedirect(route('projects.backlog.index', $project));
+
+        $item = BacklogItem::where('key', 'TMP-1')->firstOrFail();
+        $this->assertSame(BacklogItemStatus::Todo, $item->status);
+
+        // Creating with non-Todo status on a Draft project is rejected with 422.
+        $this->actingAs($pm)
+            ->postJson(route('projects.backlog.store', $project), [
+                'type' => BacklogItemType::Task->value,
+                'title' => 'Should not start in Done',
+                'priority' => BacklogItemPriority::High->value,
+                'status' => BacklogItemStatus::Done->value,
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('status');
+
+        $this->assertDatabaseMissing('backlog_items', [
+            'project_id' => $project->id,
+            'title' => 'Should not start in Done',
+        ]);
+
+        // Editing other fields while keeping Todo (or omitting status) succeeds.
+        $this->actingAs($pm)
+            ->put(route('projects.backlog.update', [$project, $item]), [
+                'type' => BacklogItemType::Story->value,
+                'title' => 'Updated draft story',
+                'description' => 'Refined scope while in draft.',
+                'story_points' => 3,
+                'priority' => BacklogItemPriority::High->value,
+                'status' => BacklogItemStatus::Todo->value,
+            ])
+            ->assertRedirect(route('projects.backlog.show', [$project, $item]));
+
+        $item->refresh();
+        $this->assertSame('Updated draft story', $item->title);
+        $this->assertSame('Refined scope while in draft.', $item->description);
+        $this->assertSame(3, $item->story_points);
+        $this->assertSame(BacklogItemPriority::High, $item->priority);
+        $this->assertSame(BacklogItemStatus::Todo, $item->status);
+
+        // Editing status to Done on a Draft project is rejected with 422 and leaves item in To do.
+        $historyCountBefore = ItemStatusHistory::where('backlog_item_id', $item->id)->count();
+
+        $this->actingAs($pm)
+            ->putJson(route('projects.backlog.update', [$project, $item]), [
+                'type' => BacklogItemType::Story->value,
+                'title' => 'Should not move to Done',
+                'priority' => BacklogItemPriority::High->value,
+                'status' => BacklogItemStatus::Done->value,
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('status');
+
+        $item->refresh();
+        $this->assertSame(BacklogItemStatus::Todo, $item->status);
+        $this->assertSame('Updated draft story', $item->title);
+        $this->assertSame($historyCountBefore, ItemStatusHistory::where('backlog_item_id', $item->id)->count());
+
+        // Service-level calls also enforce the Draft project rule.
+        $service = app(BacklogItemService::class);
+
+        try {
+            $service->create($project, $pm, [
+                'type' => BacklogItemType::Task,
+                'title' => 'Direct service create',
+                'priority' => BacklogItemPriority::Low,
+                'status' => BacklogItemStatus::InProgress,
+            ]);
+            $this->fail('Expected ValidationException on draft create.');
+        } catch (ValidationException $e) {
+            $this->assertArrayHasKey('status', $e->errors());
+        }
+
+        try {
+            $service->update($item, $pm, [
+                'title' => 'Direct service update',
+                'status' => BacklogItemStatus::Done,
+            ]);
+            $this->fail('Expected ValidationException on draft update.');
+        } catch (ValidationException $e) {
+            $this->assertArrayHasKey('status', $e->errors());
+        }
+
+        $this->assertSame(BacklogItemStatus::Todo, $item->fresh()->status);
+        $this->assertSame('Updated draft story', $item->fresh()->title);
     }
 }

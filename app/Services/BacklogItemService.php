@@ -10,6 +10,7 @@ use App\Models\ItemStatusHistory;
 use App\Models\Project;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class BacklogItemService
 {
@@ -32,6 +33,12 @@ class BacklogItemService
                     ? $data['status']
                     : BacklogItemStatus::from((string) $data['status']))
                 : BacklogItemStatus::Todo;
+
+            if ($project->isDraft() && $status !== BacklogItemStatus::Todo) {
+                throw ValidationException::withMessages([
+                    'status' => ['Project is a draft — activate the project to move cards.'],
+                ]);
+            }
 
             $priority = isset($data['priority']) && $data['priority'] !== ''
                 ? ($data['priority'] instanceof BacklogItemPriority
@@ -151,9 +158,16 @@ class BacklogItemService
     ): BacklogItem {
         return DB::transaction(function () use ($item, $toStatus, $actor, $note): BacklogItem {
             $locked = BacklogItem::query()
+                ->with('project')
                 ->whereKey($item->id)
                 ->lockForUpdate()
                 ->firstOrFail();
+
+            if ($locked->project->isDraft() && $toStatus !== BacklogItemStatus::Todo) {
+                throw ValidationException::withMessages([
+                    'status' => ['Project is a draft — activate the project to move cards.'],
+                ]);
+            }
 
             $fromStatus = $locked->status;
 
