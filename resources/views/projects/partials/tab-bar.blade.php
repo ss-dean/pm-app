@@ -46,12 +46,12 @@
 
         <span aria-disabled="true" class="{{ $disabledClasses }}">
             <span>Bugs</span>
-            <span class="px-1.5 py-0.5 rounded bg-surface-subtle text-neutral-text text-[10px] font-medium uppercase tracking-wider">Week 2</span>
+            <span class="px-1.5 py-0.5 rounded bg-surface-subtle text-neutral-text text-[10px] font-medium uppercase tracking-wider">Soon</span>
         </span>
 
         <span aria-disabled="true" class="{{ $disabledClasses }}">
             <span>Extension</span>
-            <span class="px-1.5 py-0.5 rounded bg-surface-subtle text-neutral-text text-[10px] font-medium uppercase tracking-wider">Week 2</span>
+            <span class="px-1.5 py-0.5 rounded bg-surface-subtle text-neutral-text text-[10px] font-medium uppercase tracking-wider">Soon</span>
         </span>
     </nav>
 
