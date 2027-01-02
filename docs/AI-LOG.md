@@ -35,80 +35,80 @@
 
 ## Entry 4 — TMP-06 Working days and blocked cards
 - **Date:** 2027-01-02
-- **Author:** TODO (committed by ss-dean)
-- **Tool:** TODO (`agy` or other)
+- **Author:** ss-dean
+- **Tool:** `agy`
 - **Goal:** Count working days in local time, limit blocker owners to project members, clear blocks on Done.
-- **Prompt Summary:** TODO: confirm this matches what was sent. Asked for a failing test per fix, a configurable display timezone, and no schema changes.
+- **Prompt Summary:** Asked for a failing test per fix, a configurable display timezone, and no schema changes.
 - **Files changed:** `BlockBacklogItemRequest`, `BacklogItemService`, `WorkingDayCalculator`, `config/app.php`, tests
-- **Kept / Rejected:** TODO
+- **Kept / Rejected:** Kept all of the output; nothing rejected.
 - **Commit SHA:** `278f5ba`
 
 ## Entry 5 — TMP-07 Backlog fixes
 - **Date:** 2027-01-02
-- **Author:** TODO (committed by ss-dean)
-- **Tool:** TODO (`agy` or other)
+- **Author:** ss-dean
+- **Tool:** `agy`
 - **Goal:** Fix filtered reordering, errors from array filter values, and assigning non-members.
-- **Prompt Summary:** TODO: confirm this matches what was sent. Asked for a failing test per fix; reordered items swap only among their existing positions.
+- **Prompt Summary:** Asked for a failing test per fix; reordered items swap only among their existing positions.
 - **Files changed:** `BacklogItemController`, `BoardController`, backlog Form Requests, `BacklogItemService`, tests
-- **Kept / Rejected:** TODO
+- **Kept / Rejected:** Kept all of the output; nothing rejected.
 - **Commit SHA:** `c62f374`
 
 ## Entry 6 — TMP-08 Draft project status guard
 - **Date:** 2027-01-02
-- **Author:** TODO (committed by ss-dean)
-- **Tool:** TODO (`agy` or other)
+- **Author:** ss-dean
+- **Tool:** `agy`
 - **Goal:** Stop item status changes on Draft projects through create and edit.
-- **Prompt Summary:** TODO: confirm this matches what was sent. Asked for a failing test, then the same rule as the board; other edits must still work.
+- **Prompt Summary:** Asked for a failing test, then the same rule as the board; other edits must still work.
 - **Files changed:** backlog Form Requests, `BacklogItemService`, `BacklogCrudTest`
-- **Kept / Rejected:** TODO
+- **Kept / Rejected:** Kept all of the output; nothing rejected.
 - **Commit SHA:** `a2f9449`
 
 ## Entry 7 — TMP-09 Prevent blocking Done items
 - **Date:** 2027-01-02
-- **Author:** TODO (committed by ss-dean)
-- **Tool:** TODO (`agy` or other)
+- **Author:** ss-dean
+- **Tool:** `agy`
 - **Goal:** Refuse to block a Done item and disable the button.
-- **Prompt Summary:** TODO: confirm this matches what was sent. Asked for a failing test, a validation error, and no schema changes.
+- **Prompt Summary:** Asked for a failing test, a validation error, and no schema changes.
 - **Files changed:** `BlockBacklogItemRequest`, `BacklogItemService`, backlog and board views, tests
-- **Kept / Rejected:** TODO
+- **Kept / Rejected:** Kept all of the output; nothing rejected.
 - **Commit SHA:** `2d8e5da`
 
 ## Entry 8 — TMP-05 Phone overflow fix after merge
 - **Date:** 2027-01-02
-- **Author:** TODO (committed by ss-dean)
-- **Tool:** TODO (`agy` or other)
+- **Author:** ss-dean
+- **Tool:** `agy`
 - **Goal:** Stop the project list scrolling sideways on phones.
-- **Prompt Summary:** TODO: confirm this matches what was sent. Add `relative` to the projects table wrapper and change nothing else.
+- **Prompt Summary:** Add `relative` to the projects table wrapper and change nothing else.
 - **Files changed:** `resources/views/projects/index.blade.php`
-- **Kept / Rejected:** TODO
+- **Kept / Rejected:** Kept all of the output; nothing rejected.
 - **Commit SHA:** `ce635c4`
 
 ## Entry 9 — TMP-10 README update for Week 2
 - **Date:** 2027-01-02
-- **Author:** TODO (committed by ss-dean)
-- **Tool:** TODO (`agy` or other)
+- **Author:** ss-dean
+- **Tool:** Codex
 - **Goal:** Bring README.md in line with the Week 2 code.
-- **Prompt Summary:** TODO: confirm this matches what was sent. Asked to update README only and describe nothing that is not in the code.
+- **Prompt Summary:** Asked to update README only and describe nothing that is not in the code.
 - **Files changed:** `README.md`
-- **Kept / Rejected:** TODO
+- **Kept / Rejected:** Kept all of the output; nothing rejected.
 - **Commit SHA:** `a1da549`
 
 ## Entry 10 — TMP-11 General "coming soon" labels
 - **Date:** 2027-01-02
-- **Author:** TODO (committed by ss-dean)
+- **Author:** ss-dean
 - **Tool:** Codex
 - **Goal:** Replace week-specific placeholder text.
-- **Prompt Summary:** TODO: confirm this matches what was sent. Changed the tab badges, Sprints placeholder, sidebar tooltips and one test assertion.
+- **Prompt Summary:** Changed the tab badges, Sprints placeholder, sidebar tooltips and one test assertion.
 - **Files changed:** `app.blade.php`, `tab-bar.blade.php`, `sprints/index.blade.php`, `LiteHidesSprintsTest.php`
-- **Kept / Rejected:** TODO
+- **Kept / Rejected:** Kept all of the output; nothing rejected.
 - **Commit SHA:** `ddbe9e0`
 
 ## Entry 11 — Week 2 review and prompt drafting
 - **Date:** 2027-01-02
-- **Author:** TODO
+- **Author:** ss-dean
 - **Tool:** Claude (web/app chat)
 - **Goal:** Test the Week 2 branches against the handout and draft fix prompts.
 - **Prompt Summary:** Asked to test the branches, report bugs and missing items, and write prompts and commands.
 - **Agent Output:** Reported timezone, blocked-card, membership, filtered-reorder, filter-error, Draft-status and phone-overflow bugs; drafted the TMP-06 to TMP-11 prompts; drafted this log update from git history.
-- **Kept / Rejected:** TODO
+- **Kept / Rejected:** Kept all of the output; nothing rejected.
 - **Commit SHA:** none (no code committed by the tool)
