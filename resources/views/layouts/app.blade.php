@@ -21,6 +21,8 @@
             $user = Auth::user();
             $currentRoute = Route::currentRouteName();
             $isProjectsActive = in_array($currentRoute, ['projects.index', 'projects.create', 'projects.show', 'projects.edit'], true);
+            $isBoardActive = $currentRoute === 'projects.board.index';
+            $isBacklogActive = str_starts_with((string) $currentRoute, 'projects.backlog.');
             $isSprintsActive = $currentRoute === 'projects.sprints';
             $initials = collect(explode(' ', trim($user->name)))
                 ->filter()
@@ -94,29 +96,47 @@
                             <span>Projects</span>
                         </a>
 
-                        <span
-                            aria-disabled="true"
-                            title="Coming in Week 2"
-                            class="h-[40px] px-md rounded-control flex items-center justify-between text-text-secondary opacity-60 cursor-not-allowed font-body text-body-medium"
-                        >
-                            <span class="flex items-center gap-sm">
+                        @if ($currentProject !== null)
+                            <a
+                                href="{{ route('projects.board.index', $currentProject) }}"
+                                @if ($isBoardActive) aria-current="page" @endif
+                                class="h-[40px] px-md rounded-control flex items-center gap-sm font-body text-body-medium transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary {{ $isBoardActive ? 'bg-primary-subtle text-primary' : 'text-text-secondary hover:bg-surface-subtle hover:text-text-primary' }}"
+                            >
                                 <span class="material-symbols-outlined text-section" aria-hidden="true">view_kanban</span>
                                 <span>Board</span>
-                            </span>
-                            <span class="px-xs py-0.5 rounded-chip bg-surface-subtle text-neutral-text text-[10px] font-medium uppercase tracking-wider">Soon</span>
-                        </span>
+                            </a>
 
-                        <span
-                            aria-disabled="true"
-                            title="Coming in Week 2"
-                            class="h-[40px] px-md rounded-control flex items-center justify-between text-text-secondary opacity-60 cursor-not-allowed font-body text-body-medium"
-                        >
-                            <span class="flex items-center gap-sm">
+                            <a
+                                href="{{ route('projects.backlog.index', $currentProject) }}"
+                                @if ($isBacklogActive) aria-current="page" @endif
+                                class="h-[40px] px-md rounded-control flex items-center gap-sm font-body text-body-medium transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary {{ $isBacklogActive ? 'bg-primary-subtle text-primary' : 'text-text-secondary hover:bg-surface-subtle hover:text-text-primary' }}"
+                            >
                                 <span class="material-symbols-outlined text-section" aria-hidden="true">format_list_bulleted</span>
                                 <span>Backlog</span>
+                            </a>
+                        @else
+                            <span
+                                aria-disabled="true"
+                                title="Select a project to open board"
+                                class="h-[40px] px-md rounded-control flex items-center justify-between text-text-secondary opacity-60 cursor-not-allowed font-body text-body-medium"
+                            >
+                                <span class="flex items-center gap-sm">
+                                    <span class="material-symbols-outlined text-section" aria-hidden="true">view_kanban</span>
+                                    <span>Board</span>
+                                </span>
                             </span>
-                            <span class="px-xs py-0.5 rounded-chip bg-surface-subtle text-neutral-text text-[10px] font-medium uppercase tracking-wider">Soon</span>
-                        </span>
+
+                            <span
+                                aria-disabled="true"
+                                title="Select a project to open backlog"
+                                class="h-[40px] px-md rounded-control flex items-center justify-between text-text-secondary opacity-60 cursor-not-allowed font-body text-body-medium"
+                            >
+                                <span class="flex items-center gap-sm">
+                                    <span class="material-symbols-outlined text-section" aria-hidden="true">format_list_bulleted</span>
+                                    <span>Backlog</span>
+                                </span>
+                            </span>
+                        @endif
 
                         @if ($showSprintsItem)
                             @if ($currentProject !== null)
@@ -144,7 +164,7 @@
 
                         <span
                             aria-disabled="true"
-                            title="Coming in Week 2"
+                            title="Coming soon"
                             class="h-[40px] px-md rounded-control flex items-center justify-between text-text-secondary opacity-60 cursor-not-allowed font-body text-body-medium"
                         >
                             <span class="flex items-center gap-sm">
@@ -156,7 +176,7 @@
 
                         <span
                             aria-disabled="true"
-                            title="Coming in Week 3 (G2 Attention Feed)"
+                            title="Coming soon"
                             class="h-[40px] px-md rounded-control flex items-center justify-between text-text-secondary opacity-60 cursor-not-allowed font-body text-body-medium"
                         >
                             <span class="flex items-center gap-sm">
@@ -168,7 +188,7 @@
 
                         <span
                             aria-disabled="true"
-                            title="Coming in Week 3"
+                            title="Coming soon"
                             class="h-[40px] px-md rounded-control flex items-center justify-between text-text-secondary opacity-60 cursor-not-allowed font-body text-body-medium"
                         >
                             <span class="flex items-center gap-sm">
@@ -180,7 +200,7 @@
 
                         <span
                             aria-disabled="true"
-                            title="Coming in Week 2"
+                            title="Coming soon"
                             class="h-[40px] px-md rounded-control flex items-center justify-between text-text-secondary opacity-60 cursor-not-allowed font-body text-body-medium"
                         >
                             <span class="flex items-center gap-sm">
