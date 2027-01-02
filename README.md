@@ -258,7 +258,7 @@ AGENTS.md                   Rules for the Antigravity CLI agent (`agy`)
 
 | File | Purpose |
 |---|---|
-| `docs/erd.md` | Mermaid ERD for the full app (users, projects, sprints, backlog items, histories, bug reports, notifications). |
+| `docs/erd.md` | Mermaid ERD of the current database (users, projects, members, board columns, backlog items, status history). |
 | `docs/design/AUDIT.md` | Notes on where Stitch mockups are audited against backend policy (e.g. Admin-only project deletion). |
 | `docs/design/TRACEABILITY.md` | Feature-to-policy-to-artboard traceability matrix and chosen extension scope (§G2). |
 | `docs/design/screens/*.html` | Stitch artboards across landing, auth, projects (`b_*`), backlog (`c_backlog`), board (`d_*`), and sprints (`e_*`). |
