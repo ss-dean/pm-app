@@ -22,10 +22,10 @@
 
         <section class="bg-surface border border-border rounded-lg p-12 shadow-[0_1px_2px_rgba(17,24,39,0.06)] flex flex-col items-center justify-center text-center gap-3 min-h-[280px]">
             <h2 class="text-base font-semibold text-text-primary">
-                Sprints — coming soon
+                Sprints — coming in Week 3
             </h2>
             <p class="text-sm text-text-secondary">
-                Sprint planning and capacity tracking are not available yet.
+                Sprint planning and capacity tracking are not part of Week 1 scope.
             </p>
         </section>
     </div>

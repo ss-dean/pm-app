@@ -165,8 +165,5 @@
                 @endif
             </aside>
         </div>
-
-        @include('projects.partials.danger-zone', ['project' => $project])
-        @include('projects.partials.delete-project-modal')
     </div>
 </x-app-layout>

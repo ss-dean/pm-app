@@ -54,7 +54,7 @@ class LiteHidesSprintsTest extends TestCase
             ->get(route('projects.sprints', $standard))
             ->assertOk()
             ->assertDontSee('Sprints are disabled for Lite projects')
-            ->assertSee('Sprints — coming soon');
+            ->assertSee('Sprints — coming in Week 3');
     }
 
     public function test_standard_overview_renders_sprints_tab_link(): void

@@ -90,25 +90,4 @@ class User extends Authenticatable
             ->withPivot('project_role')
             ->withTimestamps();
     }
-
-    /**
-     * @return HasMany<BacklogItem, $this>
-     */
-    public function assignedBacklogItems(): HasMany
-    {
-        return $this->hasMany(BacklogItem::class, 'assignee_id');
-    }
-
-    /**
-     * @return HasMany<BacklogItem, $this>
-     */
-    public function blockedBacklogItems(): HasMany
-    {
-        return $this->hasMany(BacklogItem::class, 'blocked_owner_id');
-    }
-
-    public function canManageBacklog(): bool
-    {
-        return $this->isAdmin() || $this->isPm() || $this->isProductOwner();
-    }
 }

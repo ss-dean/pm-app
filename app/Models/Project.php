@@ -12,7 +12,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
     'key',
@@ -28,7 +27,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'profile_overridden',
     'status',
     'owner_id',
-    'item_sequence',
 ])]
 class Project extends Model
 {
@@ -52,7 +50,6 @@ class Project extends Model
             'profile' => Profile::class,
             'profile_overridden' => 'boolean',
             'status' => ProjectStatus::class,
-            'item_sequence' => 'integer',
         ];
     }
 
@@ -72,22 +69,6 @@ class Project extends Model
         return $this->belongsToMany(User::class, 'project_user')
             ->withPivot('project_role')
             ->withTimestamps();
-    }
-
-    /**
-     * @return HasMany<BacklogItem, $this>
-     */
-    public function backlogItems(): HasMany
-    {
-        return $this->hasMany(BacklogItem::class);
-    }
-
-    /**
-     * @return HasMany<BoardColumn, $this>
-     */
-    public function boardColumns(): HasMany
-    {
-        return $this->hasMany(BoardColumn::class);
     }
 
     /**
